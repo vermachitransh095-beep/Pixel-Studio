@@ -1,14 +1,16 @@
+
 ```html
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Chitransh — PIXEL STUDIO Pro Photo Editor</title>
+  <title>Chitransh — PIXEL STUDIO | Pro Browser Photo Editor</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Great+Vibes&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Core UI + 13 Handwriting / Cursive / Script Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Caveat:wght@400;700&family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Indie+Flower&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Kalam:wght@400;700&family=Pacifico&family=Permanent+Marker&family=Sacramento&family=Satisfy&family=Shadows+Into+Light&family=Yellowtail&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -17,15 +19,15 @@
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
             mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
-            script: ['"Great Vibes"', '"Alex Brush"', 'cursive'],
+            script: ['"Great Vibes"', '"Dancing Script"', 'cursive'],
           },
           colors: {
             studio: {
-              bg: '#06060b',
-              panel: '#0d0d16',
-              card: '#141422',
-              border: 'rgba(168, 85, 247, 0.18)',
-              hover: '#1e1b30',
+              bg: '#07060b',
+              panel: '#0e0b19',
+              card: '#140f24',
+              hover: '#1e1636',
+              border: 'rgba(168, 85, 247, 0.2)',
               purple: '#a855f7',
               violet: '#7c3aed',
               glow: '#c084fc',
@@ -36,10 +38,19 @@
     };
   </script>
   <style>
+    :root {
+      --ease-butter: cubic-bezier(0.22, 1, 0.36, 1);
+      --bg-dark: #07060b;
+      --panel-dark: #0e0b19;
+      --card-dark: #140f24;
+      --neon: #a855f7;
+      --neon-bright: #c084fc;
+    }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
     html, body {
-      background-color: #06060b;
+      background-color: var(--bg-dark);
       color: #f3f4f6;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       overflow-x: hidden;
@@ -47,87 +58,128 @@
       padding: 0;
     }
 
-    /* Custom Scrollbar */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .butter {
+      transition: all 0.28s var(--ease-butter);
+      will-change: transform, opacity;
+    }
+    .butter-fast {
+      transition: all 0.16s var(--ease-butter);
+    }
+
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #0d0d16; }
-    ::-webkit-scrollbar-thumb { background: #2d2645; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #7c3aed; }
+    ::-webkit-scrollbar-track { background: #0a0812; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #4c1d95, #a855f7);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: #c084fc; }
 
-    /* Checkerboard canvas background */
     .bg-checkerboard {
-      background-color: #131320;
+      background-color: #140f24;
       background-image:
-        linear-gradient(45deg, #1d1d30 25%, transparent 25%),
-        linear-gradient(-45deg, #1d1d30 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #1d1d30 75%),
-        linear-gradient(-45deg, transparent 75%, #1d1d30 75%);
+        linear-gradient(45deg, #1f1836 25%, transparent 25%),
+        linear-gradient(-45deg, #1f1836 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1f1836 75%),
+        linear-gradient(-45deg, transparent 75%, #1f1836 75%);
       background-size: 20px 20px;
-      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
     }
 
-    /* Glass surface */
+    .bg-dark-solid { background-color: #090712; }
+    .bg-light-solid { background-color: #e5e7eb; }
+
     .glass {
-      background: rgba(13, 13, 22, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(168, 85, 247, 0.18);
+      background: rgba(14, 11, 25, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(168, 85, 247, 0.2);
     }
 
-    /* Neon Range Sliders */
+    .script-glow {
+      text-shadow: 0 0 26px rgba(192, 132, 252, 0.55), 0 0 10px rgba(124, 58, 237, 0.4);
+    }
+    .neon-shadow {
+      box-shadow: 0 0 28px rgba(124, 58, 237, 0.35), 0 0 12px rgba(168, 85, 247, 0.25);
+    }
+    .neon-border-hover:hover {
+      border-color: rgba(192, 132, 252, 0.55);
+      box-shadow: 0 8px 30px rgba(124, 58, 237, 0.2);
+      transform: translateY(-2px);
+    }
+
     input[type="range"].studio-slider {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 4px;
+      height: 5px;
       border-radius: 999px;
-      background: #232036;
+      background: #231c3a;
       outline: none;
       cursor: pointer;
     }
     input[type="range"].studio-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       background: #c084fc;
-      border: 2px solid #06060b;
+      border: 2px solid #07060b;
       box-shadow: 0 0 10px rgba(168, 85, 247, 0.85);
       cursor: pointer;
-      transition: transform 0.12s ease;
+      transition: transform 0.16s var(--ease-butter), box-shadow 0.16s var(--ease-butter);
     }
-    input[type="range"].studio-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.2);
+    input[type="range"].studio-slider::-webkit-slider-thumb:hover,
+    input[type="range"].studio-slider::-webkit-slider-thumb:active {
+      transform: scale(1.28);
+      box-shadow: 0 0 18px rgba(192, 132, 252, 1);
     }
     input[type="range"].studio-slider::-moz-range-thumb {
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       background: #c084fc;
-      border: 2px solid #06060b;
+      border: 2px solid #07060b;
       box-shadow: 0 0 10px rgba(168, 85, 247, 0.85);
       cursor: pointer;
     }
 
-    /* Brand glow */
-    .script-glow {
-      text-shadow: 0 0 22px rgba(192, 132, 252, 0.45), 0 0 8px rgba(124, 58, 237, 0.35);
+    .view-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
     }
-    .neon-shadow {
-      box-shadow: 0 0 28px rgba(124, 58, 237, 0.35), 0 0 12px rgba(168, 85, 247, 0.22);
+    .view-section.active {
+      display: block;
+      animation: viewFadeIn 0.34s var(--ease-butter) forwards;
+    }
+    .view-section.editor-view.active {
+      display: flex;
+      flex-direction: column;
+    }
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Mobile bottom sheet */
     .bottom-sheet {
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.32s var(--ease-butter);
+      will-change: transform;
     }
     .bottom-sheet.closed { transform: translateY(110%); pointer-events: none; }
     .bottom-sheet.open { transform: translateY(0); pointer-events: auto; }
 
-    /* Toast */
     #toast-container {
       position: fixed;
-      top: 72px;
+      top: 76px;
       right: 16px;
       z-index: 120;
       display: flex;
@@ -135,30 +187,52 @@
       gap: 8px;
       pointer-events: none;
     }
-    .toast-item { pointer-events: auto; animation: slideIn 0.22s ease; }
-    @keyframes slideIn {
-      from { opacity: 0; transform: translateX(20px); }
+    .toast-item {
+      pointer-events: auto;
+      animation: toastIn 0.25s var(--ease-butter);
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(24px); }
       to { opacity: 1; transform: translateX(0); }
+    }
+
+    #eraser-cursor {
+      position: fixed;
+      pointer-events: none;
+      border: 1.5px solid rgba(192, 132, 252, 0.95);
+      background: rgba(168, 85, 247, 0.14);
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.55), inset 0 0 6px rgba(255, 255, 255, 0.18);
+      border-radius: 9999px;
+      transform: translate(-50%, -50%);
+      z-index: 60;
+      display: none;
+      will-change: left, top, width, height;
+    }
+
+    #canvas-stage {
+      transform-origin: center center;
+      will-change: transform;
+      touch-action: none;
     }
   </style>
 </head>
 <body class="bg-studio-bg text-gray-100 min-h-screen flex flex-col">
 
-  <!-- Hidden file inputs -->
+  <!-- Hidden File Inputs -->
   <input type="file" id="file-input-base" accept="image/jpeg,image/jpg,image/png,image/webp" class="hidden" />
   <input type="file" id="file-input-layer" accept="image/jpeg,image/jpg,image/png,image/webp" class="hidden" />
 
-  <!-- Toast Notifications -->
+  <!-- Toast Container -->
   <div id="toast-container"></div>
 
-  <!-- =========================================================
-       TOP STUDIO HEADER (Always visible, compact on mobile)
-       ========================================================= -->
-  <header class="sticky top-0 z-50 h-16 glass border-b border-studio-border px-3 sm:px-5 flex items-center justify-between gap-2">
-    <!-- Left: Cursive Chitransh Branding -->
-    <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-500 p-[1px] neon-shadow">
-        <div class="w-full h-full bg-[#090912] rounded-[11px] flex items-center justify-center">
+  <!-- Live Eraser Cursor Preview -->
+  <div id="eraser-cursor"></div>
+
+  <!-- GLOBAL NAVIGATION BAR -->
+  <header class="sticky top-0 z-50 h-16 glass border-b border-studio-border px-3 sm:px-6 flex items-center justify-between gap-2 shrink-0">
+    <button onclick="navigate('home')" class="flex items-center gap-2.5 shrink-0 text-left group">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-500 p-[1px] neon-shadow butter-fast group-hover:scale-105">
+        <div class="w-full h-full bg-[#090712] rounded-[11px] flex items-center justify-center">
           <span class="font-script text-2xl text-purple-300 leading-none pt-0.5">C</span>
         </div>
       </div>
@@ -166,294 +240,422 @@
         <span class="font-script text-2xl sm:text-3xl bg-gradient-to-r from-white via-purple-200 to-fuchsia-400 bg-clip-text text-transparent script-glow pr-1">
           Chitransh
         </span>
-        <span class="text-[8px] sm:text-[9px] font-mono tracking-[0.26em] text-purple-400/90 uppercase -mt-1">
+        <span class="text-[8px] sm:text-[9px] font-mono tracking-[0.26em] text-purple-400 uppercase -mt-1">
           Pixel Studio
         </span>
       </div>
-    </a>
+    </button>
 
-    <!-- Center: Undo / Redo / Compare / Zoom -->
-    <div class="flex items-center gap-1">
-      <button onclick="triggerBaseUpload()" title="Open Image (Ctrl+O)" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-studio-card hover:bg-studio-hover border border-studio-border flex items-center gap-1.5 transition">
-        <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-        <span class="hidden sm:inline">Open</span>
+    <nav class="hidden md:flex items-center gap-1 bg-studio-card/70 p-1 rounded-xl border border-studio-border">
+      <button data-nav="home" onclick="navigate('home')" class="nav-link butter-fast px-3.5 py-1.5 rounded-lg text-xs font-medium text-white bg-purple-500/20 border border-purple-500/35">Home</button>
+      <button data-nav="editor" onclick="navigate('editor')" class="nav-link butter-fast px-3.5 py-1.5 rounded-lg text-xs font-medium text-gray-300 hover:text-white border border-transparent">Editor</button>
+      <button data-nav="features" onclick="navigate('features')" class="nav-link butter-fast px-3.5 py-1.5 rounded-lg text-xs font-medium text-gray-300 hover:text-white border border-transparent">Features</button>
+      <button data-nav="about" onclick="navigate('about')" class="nav-link butter-fast px-3.5 py-1.5 rounded-lg text-xs font-medium text-gray-300 hover:text-white border border-transparent">About</button>
+      <button data-nav="faq" onclick="navigate('faq')" class="nav-link butter-fast px-3.5 py-1.5 rounded-lg text-xs font-medium text-gray-300 hover:text-white border border-transparent">Help &amp; FAQ</button>
+    </nav>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <button onclick="navigate('editor')" class="px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white text-xs font-semibold butter neon-shadow">
+        Start Editing
       </button>
-
-      <div class="h-5 w-px bg-white/10 mx-0.5 hidden sm:block"></div>
-
-      <button id="btn-undo" onclick="undo()" disabled title="Undo (Ctrl+Z)" class="p-2 rounded-lg text-gray-300 hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/></svg>
-      </button>
-      <button id="btn-redo" onclick="redo()" disabled title="Redo (Ctrl+Y)" class="p-2 rounded-lg text-gray-300 hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 10h-10a8 8 0 00-8 8v2M21 10l-6 6m6-6l-6-6"/></svg>
-      </button>
-
-      <button id="btn-compare" onclick="toggleCompare()" title="Before / After (Space)" class="px-2 py-1.5 rounded-lg text-xs font-medium text-gray-300 hover:bg-white/10 border border-transparent flex items-center gap-1 transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7"/></svg>
-        <span class="hidden md:inline">Compare</span>
-      </button>
-
-      <div class="hidden xl:flex items-center gap-1 ml-2 bg-studio-card rounded-lg border border-studio-border px-1 py-0.5">
-        <button onclick="adjustZoom(-0.15)" class="px-1.5 text-gray-300 hover:text-white">−</button>
-        <span id="zoom-readout" class="text-[11px] font-mono w-10 text-center text-purple-300">Fit</span>
-        <button onclick="adjustZoom(0.15)" class="px-1.5 text-gray-300 hover:text-white">+</button>
-        <button onclick="resetZoom()" class="px-1.5 text-[10px] font-mono text-gray-400 hover:text-white">Fit</button>
-      </div>
-    </div>
-
-    <!-- Right: Guidelines link, Fullscreen, Export -->
-    <div class="flex items-center gap-1.5 shrink-0">
-      <a href="#guidelines" class="hidden md:inline-flex px-3 py-1.5 rounded-lg text-xs font-medium text-purple-200 hover:bg-purple-500/10 border border-purple-500/20 transition">
-        Guidelines
-      </a>
-      <button onclick="cycleCanvasBg()" title="Canvas Background" class="hidden sm:flex p-2 rounded-lg text-gray-300 hover:bg-white/10 transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"/></svg>
-      </button>
-      <button onclick="openExportModal()" class="px-3 sm:px-4 py-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white text-xs sm:text-sm font-semibold transition neon-shadow flex items-center gap-1.5">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-        <span>Export</span>
+      <button onclick="toggleMobileNav()" class="md:hidden p-2 rounded-xl bg-studio-card border border-studio-border text-purple-200" aria-label="Menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
     </div>
   </header>
 
-  <!-- =========================================================
-       MAIN PHOTOSHOP-STYLE WORKSPACE (Full Viewport Height)
-       ========================================================= -->
-  <section id="top" class="flex flex-col lg:flex-row h-[calc(100vh-4rem)] min-h-[560px] w-full overflow-hidden border-b border-studio-border relative">
+  <!-- Mobile Dropdown Navigation -->
+  <div id="mobile-nav-drawer" class="hidden md:hidden glass border-b border-studio-border px-4 py-3 z-40">
+    <div class="grid grid-cols-2 gap-2">
+      <button onclick="navigate('home'); toggleMobileNav(true);" class="py-2 rounded-xl bg-studio-card text-xs font-medium text-gray-200">Home</button>
+      <button onclick="navigate('editor'); toggleMobileNav(true);" class="py-2 rounded-xl bg-purple-600/30 border border-purple-500/40 text-xs font-medium text-white">Photo Editor</button>
+      <button onclick="navigate('features'); toggleMobileNav(true);" class="py-2 rounded-xl bg-studio-card text-xs font-medium text-gray-200">Features</button>
+      <button onclick="navigate('about'); toggleMobileNav(true);" class="py-2 rounded-xl bg-studio-card text-xs font-medium text-gray-200">About</button>
+      <button onclick="navigate('faq'); toggleMobileNav(true);" class="col-span-2 py-2 rounded-xl bg-studio-card text-xs font-medium text-gray-200">Help &amp; FAQ</button>
+    </div>
+  </div>
 
-    <!-- DESKTOP LEFT TOOL SIDEBAR -->
-    <aside class="hidden lg:flex w-[74px] shrink-0 bg-studio-panel border-r border-studio-border flex-col items-center py-3 gap-1.5 z-20">
-      <button data-tool="adjust" onclick="selectTool('adjust')" class="tool-btn w-14 py-2.5 rounded-xl flex flex-col items-center gap-1 text-[10px] font-medium text-purple-300 bg-purple-500/15 border border-purple-500/35 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
-        Adjust
-      </button>
-      <button data-tool="filters" onclick="selectTool('filters')" class="tool-btn w-14 py-2.5 rounded-xl flex flex-col items-center gap-1 text-[10px] font-medium text-gray-400 hover:text-white hover:bg-white/5 border border-transparent transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
-        Filters
-      </button>
-      <button data-tool="crop" onclick="selectTool('crop')" class="tool-btn w-14 py-2.5 rounded-xl flex flex-col items-center gap-1 text-[10px] font-medium text-gray-400 hover:text-white hover:bg-white/5 border border-transparent transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 2v14a2 2 0 002 2h14M2 6h14a2 2 0 012 2v14"/></svg>
-        Crop
-      </button>
-      <button data-tool="text" onclick="selectTool('text')" class="tool-btn w-14 py-2.5 rounded-xl flex flex-col items-center gap-1 text-[10px] font-medium text-gray-400 hover:text-white hover:bg-white/5 border border-transparent transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M12 6v14m-4 0h8"/></svg>
-        Text
-      </button>
-      <button data-tool="layers" onclick="selectTool('layers')" class="tool-btn w-14 py-2.5 rounded-xl flex flex-col items-center gap-1 text-[10px] font-medium text-gray-400 hover:text-white hover:bg-white/5 border border-transparent transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-        Layers
-      </button>
+  <!-- VIEW 1: HOME PAGE + GUIDELINES -->
+  <main id="view-home" class="view-section active flex-1">
+    <section class="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[780px] h-[420px] bg-purple-700/20 blur-[140px] rounded-full pointer-events-none"></div>
+      <div class="relative max-w-5xl mx-auto text-center">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-[11px] font-mono uppercase tracking-[0.25em] text-purple-300 mb-6">
+          <span class="w-2 h-2 rounded-full bg-fuchsia-400 animate-pulse"></span>
+          100% Free &amp; Private • Browser-Based Studio
+        </span>
 
-      <div class="mt-auto pt-3 border-t border-white/10 w-full flex flex-col items-center gap-1">
-        <a href="#guidelines" title="Scroll to Guidelines" class="w-14 py-2 rounded-xl flex flex-col items-center gap-0.5 text-[9px] text-gray-400 hover:text-purple-300 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
-          Guide
-        </a>
-      </div>
-    </aside>
-
-    <!-- CENTRAL CANVAS VIEWPORT -->
-    <main id="canvas-viewport" class="flex-1 relative bg-checkerboard overflow-hidden flex items-center justify-center p-4 pb-20 lg:pb-4 select-none">
-      <!-- Empty State -->
-      <div id="editor-empty-state" class="max-w-lg w-full glass rounded-3xl p-8 text-center border-dashed border-2 border-purple-500/35 neon-shadow">
-        <div class="font-script text-5xl sm:text-6xl bg-gradient-to-r from-white via-purple-200 to-fuchsia-400 bg-clip-text text-transparent script-glow mb-1">
+        <div class="font-script text-6xl sm:text-8xl lg:text-9xl bg-gradient-to-r from-white via-purple-200 to-fuchsia-400 bg-clip-text text-transparent script-glow leading-tight">
           Chitransh
         </div>
-        <p class="text-[10px] font-mono uppercase tracking-[0.3em] text-purple-400 mb-5">Pixel Studio • Pro Web Editor</p>
-        <p class="text-sm text-gray-300 max-w-sm mx-auto leading-relaxed">
-          Upload any photo or load our sample artwork to test 24+ real-time Photoshop-style adjustments, filters, text & layers.
+        <h1 class="mt-1 text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-[0.14em] uppercase text-white">
+          PIXEL STUDIO
+        </h1>
+        <p class="mt-5 text-sm sm:text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed">
+          A professional, Photoshop-inspired photo editing studio that runs right inside your browser. Edit with 25+ real-time adjustments, 12 curated presets, 13 handwriting fonts, layers, and instant PNG/JPG export—with zero uploads to any server.
         </p>
-        <div class="mt-6 flex flex-col sm:flex-row gap-3">
-          <button onclick="triggerBaseUpload()" class="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-semibold text-sm neon-shadow transition">
-            Upload Photo
+
+        <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button onclick="navigate('editor')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-bold text-base butter neon-shadow">
+            Start Editing Now
           </button>
-          <button onclick="loadDemoImage()" class="flex-1 py-3 px-5 rounded-xl bg-studio-card hover:bg-studio-hover border border-purple-400/35 text-purple-200 font-semibold text-sm transition">
-            Load Sample Photo
-          </button>
+          <a href="#guidelines" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass hover:bg-studio-hover text-purple-200 font-semibold text-base butter">
+            Read Guidelines ↓
+          </a>
         </div>
-        <p class="mt-4 text-[11px] text-gray-500">100% private client-side editing • JPG, PNG & WebP</p>
-      </div>
 
-      <!-- Drag & Drop Overlay -->
-      <div id="drop-overlay" class="hidden absolute inset-3 rounded-2xl border-2 border-dashed border-purple-400 bg-purple-950/75 backdrop-blur-sm z-40 flex items-center justify-center">
-        <div class="text-center">
-          <p class="text-xl font-bold text-white">Drop photo to edit in <span class="font-script text-3xl text-purple-300">Chitransh</span></p>
-          <p class="text-sm text-purple-300 mt-1">JPG, PNG, or WebP</p>
+        <div id="autosave-banner" class="hidden mt-6 max-w-xl mx-auto glass rounded-2xl px-4 py-3 border border-purple-400/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
+          <div class="text-xs text-purple-100">
+            <span class="font-semibold text-fuchsia-300">Autosave found:</span> Restore your previous Chitransh editing session?
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="restoreAutosave()" class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold butter-fast">Restore</button>
+            <button onclick="clearAutosave()" class="px-3 py-1.5 rounded-lg bg-studio-card hover:bg-rose-500/20 border border-white/10 text-gray-300 text-xs butter-fast">Discard</button>
+          </div>
         </div>
-      </div>
 
-      <!-- Active Canvas Stage -->
-      <div id="canvas-stage" class="hidden relative shadow-2xl transition-transform duration-75" style="transform-origin: center center;">
-        <canvas id="main-canvas" class="block max-w-full max-h-full rounded-sm cursor-crosshair"></canvas>
-        <div id="compare-badge" class="hidden absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/80 border border-purple-400/50 text-[11px] font-mono text-purple-200 pointer-events-none">
-          ORIGINAL
-        </div>
-      </div>
-    </main>
-
-    <!-- DESKTOP RIGHT SIDEBAR -->
-    <aside class="hidden lg:flex w-80 shrink-0 bg-studio-panel border-l border-studio-border flex-col overflow-hidden z-20">
-      <div class="h-11 px-4 border-b border-studio-border flex items-center justify-between shrink-0">
-        <span id="desktop-panel-title" class="text-xs font-mono uppercase tracking-widest text-purple-300 font-semibold">Adjustments</span>
-        <button onclick="resetAdjustments()" class="text-[11px] text-gray-400 hover:text-purple-300 transition">Reset All</button>
-      </div>
-      <div id="desktop-panel-body" class="flex-1 overflow-y-auto p-4 space-y-5">
-        <!-- Populated dynamically -->
-      </div>
-    </aside>
-
-    <!-- MOBILE BOTTOM SHEET DRAWER (< 1024px) -->
-    <div id="mobile-sheet" class="lg:hidden absolute left-0 right-0 bottom-16 max-h-[52vh] glass border-t border-purple-500/35 rounded-t-3xl z-30 bottom-sheet closed flex flex-col">
-      <div class="flex items-center justify-between px-5 py-3 border-b border-white/10 shrink-0">
-        <span id="mobile-panel-title" class="text-xs font-mono uppercase tracking-widest text-purple-300 font-semibold">Adjustments</span>
-        <div class="flex items-center gap-3">
-          <button onclick="resetAdjustments()" class="text-[11px] text-gray-400 hover:text-white">Reset</button>
-          <button onclick="closeMobileSheet()" class="p-1 text-gray-400 hover:text-white">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-          </button>
+        <div class="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
+          <div class="glass rounded-2xl p-4 butter neon-border-hover">
+            <div class="text-2xl font-extrabold text-purple-300">25+</div>
+            <div class="text-xs text-gray-400 mt-1">Real-Time Adjustments</div>
+          </div>
+          <div class="glass rounded-2xl p-4 butter neon-border-hover">
+            <div class="text-2xl font-extrabold text-fuchsia-300">12</div>
+            <div class="text-xs text-gray-400 mt-1">Pro Filter Presets</div>
+          </div>
+          <div class="glass rounded-2xl p-4 butter neon-border-hover">
+            <div class="text-2xl font-extrabold text-violet-300">13</div>
+            <div class="text-xs text-gray-400 mt-1">Handwriting Fonts</div>
+          </div>
+          <div class="glass rounded-2xl p-4 butter neon-border-hover">
+            <div class="text-2xl font-extrabold text-emerald-300">100%</div>
+            <div class="text-xs text-gray-400 mt-1">Local Privacy</div>
+          </div>
         </div>
       </div>
-      <div id="mobile-panel-body" class="flex-1 overflow-y-auto p-4 space-y-5"></div>
+    </section>
+
+    <section id="guidelines" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-t border-studio-border">
+      <div class="text-center mb-12">
+        <div class="font-script text-5xl bg-gradient-to-r from-white via-purple-200 to-fuchsia-400 bg-clip-text text-transparent script-glow">
+          Chitransh
+        </div>
+        <p class="text-[11px] font-mono uppercase tracking-[0.28em] text-purple-400 mt-1">Guidelines, Purpose &amp; Responsibilities</p>
+        <h2 class="mt-3 text-2xl sm:text-4xl font-extrabold text-white">Built for Creators. Guided by Privacy.</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass rounded-3xl p-7 border border-purple-500/25 butter neon-border-hover">
+          <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-500/35 flex items-center justify-center text-purple-300 mb-4 font-bold">01</div>
+          <h3 class="text-lg font-bold text-white mb-2">Purpose of This Website</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            <strong class="text-purple-200">Chitransh — PIXEL STUDIO</strong> was created to provide free, instant, Photoshop-inspired photo editing directly in your browser. No heavy downloads, no paid subscriptions, no mandatory accounts, and no watermarks.
+          </p>
+        </div>
+
+        <div class="glass rounded-3xl p-7 border border-emerald-500/25 butter neon-border-hover">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-300 mb-4 font-bold">02</div>
+          <h3 class="text-lg font-bold text-white mb-2">Our Responsibilities</h3>
+          <ul class="space-y-2 text-sm text-gray-400 leading-relaxed">
+            <li>• <strong class="text-gray-200">100% Privacy:</strong> Every photo is processed locally on your device using HTML5 Canvas.</li>
+            <li>• <strong class="text-gray-200">Smooth Performance:</strong> Fast, responsive controls on Android, iPhone, Tablet, and Desktop.</li>
+            <li>• <strong class="text-gray-200">Free Access:</strong> Core photo editing tools remain open and free to use.</li>
+          </ul>
+        </div>
+
+        <div class="glass rounded-3xl p-7 border border-fuchsia-500/25 butter neon-border-hover">
+          <div class="w-11 h-11 rounded-xl bg-fuchsia-500/15 border border-fuchsia-500/35 flex items-center justify-center text-fuchsia-300 mb-4 font-bold">03</div>
+          <h3 class="text-lg font-bold text-white mb-2">User Responsibilities</h3>
+          <ul class="space-y-2 text-sm text-gray-400 leading-relaxed">
+            <li>• <strong class="text-gray-200">Copyright Respect:</strong> Only edit and export images you own or have permission to modify.</li>
+            <li>• <strong class="text-gray-200">Ethical Editing:</strong> Do not create misleading, harmful, or non-consensual content.</li>
+            <li>• <strong class="text-gray-200">Backup Originals:</strong> Keep a copy of your original photo locally before exporting.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: PHOTO EDITOR -->
+  <section id="view-editor" class="view-section editor-view h-[calc(100vh-4rem)] min-h-[540px] w-full overflow-hidden relative">
+    <div class="h-12 shrink-0 bg-studio-panel border-b border-studio-border px-2.5 sm:px-4 flex items-center justify-between gap-2 z-20">
+      <div class="flex items-center gap-1.5">
+        <button onclick="triggerBaseUpload()" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-studio-card hover:bg-studio-hover border border-studio-border flex items-center gap-1.5 butter-fast">
+          <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          <span class="hidden sm:inline">Upload</span>
+        </button>
+        <button id="btn-compare" onclick="toggleCompare()" title="Before / After Split" class="px-2 py-1.5 rounded-lg text-xs font-medium text-gray-300 hover:bg-white/10 border border-transparent butter-fast flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7"/></svg>
+          <span class="hidden sm:inline">Before/After</span>
+        </button>
+        <button onclick="undo()" title="Undo (Ctrl+Z)" class="px-2 py-1.5 rounded-lg text-xs font-mono text-gray-300 hover:bg-white/10 butter-fast">↶</button>
+        <button onclick="redo()" title="Redo (Ctrl+Y)" class="px-2 py-1.5 rounded-lg text-xs font-mono text-gray-300 hover:bg-white/10 butter-fast">↷</button>
+        <button onclick="toggleFullscreenEditor()" title="Toggle Fullscreen (F)" class="p-1.5 rounded-lg text-gray-300 hover:bg-white/10 border border-transparent butter-fast">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+        </button>
+        <button onclick="openShortcutsModal()" title="Keyboard Shortcuts (?)" class="p-1.5 rounded-lg text-gray-300 hover:bg-white/10 border border-transparent butter-fast text-xs font-mono font-bold">
+          ?
+        </button>
+        <button onclick="resetAllEditor()" title="Reset All (Edits, Layers, Eraser & Crop)" class="hidden sm:inline-flex px-2 py-1.5 rounded-lg text-xs font-medium text-gray-300 hover:text-rose-300 hover:bg-rose-500/10 butter-fast">
+          Reset All
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <div class="hidden md:flex items-center gap-1 bg-studio-card rounded-lg border border-studio-border px-1.5 py-0.5">
+          <button onclick="adjustZoom(-0.2)" title="Zoom Out" class="px-1.5 text-gray-300 hover:text-white butter-fast">−</button>
+          <span id="zoom-readout" class="text-[11px] font-mono w-12 text-center text-purple-300">Fit</span>
+          <button onclick="adjustZoom(0.2)" title="Zoom In" class="px-1.5 text-gray-300 hover:text-white butter-fast">+</button>
+          <button onclick="setZoomExact(1)" title="Actual Size 100%" class="px-1.5 text-[10px] font-mono text-gray-400 hover:text-white border-l border-white/10">100%</button>
+          <button onclick="resetZoom()" title="Fit to Screen" class="px-1.5 text-[10px] font-mono text-gray-400 hover:text-white border-l border-white/10">Fit</button>
+        </div>
+        <button id="btn-pan" onclick="togglePanMode()" title="Hand / Pan Tool (Hold Space)" class="p-1.5 rounded-lg bg-studio-card border border-studio-border text-gray-300 hover:text-white butter-fast">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11"/></svg>
+        </button>
+        <button onclick="cycleCanvasBg()" title="Toggle Canvas Background (Checker / Dark / Light)" class="p-1.5 rounded-lg bg-studio-card border border-studio-border text-gray-300 hover:text-white butter-fast">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"/></svg>
+        </button>
+        <button onclick="openExportModal()" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white text-xs font-semibold butter neon-shadow">
+          Export PNG/JPG
+        </button>
+      </div>
     </div>
 
-    <!-- MOBILE BOTTOM NAV (< 1024px) -->
-    <nav class="lg:hidden h-16 shrink-0 glass border-t border-studio-border flex items-center justify-around px-1 z-40 absolute bottom-0 left-0 right-0">
-      <button onclick="triggerBaseUpload()" class="flex flex-col items-center gap-1 px-2 py-1 text-[10px] text-gray-400">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-        Upload
-      </button>
-      <button data-mtool="adjust" onclick="openMobileTool('adjust')" class="mtool-btn flex flex-col items-center gap-1 px-2 py-1 text-[10px] text-purple-400">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
-        Adjust
-      </button>
-      <button data-mtool="filters" onclick="openMobileTool('filters')" class="mtool-btn flex flex-col items-center gap-1 px-2 py-1 text-[10px] text-gray-400">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
-        Filters
-      </button>
-      <button data-mtool="crop" onclick="openMobileTool('crop')" class="mtool-btn flex flex-col items-center gap-1 px-2 py-1 text-[10px] text-gray-400">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 2v14a2 2 0 002 2h14M2 6h14a2 2 0 012 2v14"/></svg>
-        Crop
-      </button>
-      <button data-mtool="text" onclick="openMobileTool('text')" class="mtool-btn flex flex-col items-center gap-1 px-2 py-1 text-[10px] text-gray-400">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M12 6v14m-4 0h8"/></svg>
-        Text
-      </button>
-      <button data-mtool="layers" onclick="openMobileTool('layers')" class="mtool-btn flex flex-col items-center gap-1 px-2 py-1 text-[10px] text-gray-400">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-        Layers
-      </button>
-    </nav>
+    <div class="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
+      <!-- DESKTOP LEFT TOOL SIDEBAR -->
+      <aside class="hidden lg:flex w-[76px] shrink-0 bg-studio-panel border-r border-studio-border flex-col items-center py-3 gap-1.5 z-20">
+        <button data-tool="adjust" onclick="selectTool('adjust')" class="tool-btn butter-fast w-14 py-2.5 rounded-xl flex flex-col items-center gap-1 text-[10px] font-medium text-purple-300 bg-purple-500/15 border border-purple-500/35">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+          Adjust
+        </button>
+        <button data-tool="filters" onclick="selectTool('filters')" class="tool-btn butter-fast w-14 py-2.5 rounded-xl flex flex-col items-center gap-1 text-[10px] font-medium text-gray-400 hover:text-white hover:bg-white/5 border border-transparent">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+          Filters
+        </button>
+        <button data-tool="templates" onclick="selectTool('templates')" class="tool-btn butter-fast w-14 py-2.5 rounded-xl flex flex-col items-center gap-1 text-[10px] font-medium text-gray-400 hover:text-white hover:bg-white/5 border border-transparent">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v6a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 2a1 1 0 011-1h4a1 1 0 011 1v2a1 1 0 01-1 1h-4a1 1 0 01-1-1v-2z"/></svg>
+          Templates
+        </button>
+        <button data-tool="crop" onclick="selectTool('crop')" class="tool-btn butter-fast w-14 py-2.5 rounded-xl flex flex-col items-center gap-1 text-[10px] font-medium text-gray-400 hover:text-white hover:bg-white/5 border border-transparent">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 2v14a2 2 0 002 2h14M2 6h14a2 2 0 012 2v14"/></svg>
+          Transform
+        </button>
+        <button data-tool="text" onclick="selectTool('text')" class="tool-btn butter-fast w-14 py-2.5 rounded-xl flex flex-col items-center gap-1 text-[10px] font-medium text-gray-400 hover:text-white hover:bg-white/5 border border-transparent">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M12 6v14m-4 0h8"/></svg>
+          Text
+        </button>
+        <button data-tool="eraser" onclick="selectTool('eraser')" class="tool-btn butter-fast w-14 py-2.5 rounded-xl flex flex-col items-center gap-1 text-[10px] font-medium text-gray-400 hover:text-white hover:bg-white/5 border border-transparent">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536-3.536a2 2 0 00-2.828 0L3.515 10.586a2 2 0 000 2.828l4.95 4.95A2 2 0 009.879 19H19v-2h-7.172l6.536-6.536a2 2 0 000-2.828z"/><path stroke-linecap="round" stroke-linejoin="round" d="M7 14l4 4"/></svg>
+          Eraser
+        </button>
+        <button data-tool="layers" onclick="selectTool('layers')" class="tool-btn butter-fast w-14 py-2.5 rounded-xl flex flex-col items-center gap-1 text-[10px] font-medium text-gray-400 hover:text-white hover:bg-white/5 border border-transparent">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          Layers
+        </button>
+      </aside>
+
+      <!-- CENTRAL CANVAS VIEWPORT -->
+      <main id="canvas-viewport" class="flex-1 relative bg-checkerboard overflow-hidden flex items-center justify-center p-4 pb-20 lg:pb-4 select-none">
+        <div id="editor-empty-state" class="max-w-lg w-full glass rounded-3xl p-8 text-center border-dashed border-2 border-purple-500/35 neon-shadow">
+          <div class="font-script text-5xl sm:text-6xl bg-gradient-to-r from-white via-purple-200 to-fuchsia-400 bg-clip-text text-transparent script-glow mb-1">
+            Chitransh
+          </div>
+          <p class="text-[10px] font-mono uppercase tracking-[0.28em] text-purple-400 mb-4">Pixel Studio • Pro Web Editor</p>
+          <p class="text-sm text-gray-300 max-w-sm mx-auto leading-relaxed">
+            Drag &amp; drop a photo here, upload from your device, or load our sample artwork to explore every adjustment and handwriting font.
+          </p>
+          <div class="mt-6 flex flex-col sm:flex-row gap-3">
+            <button onclick="triggerBaseUpload()" class="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-semibold text-sm neon-shadow butter">
+              Upload Photo
+            </button>
+            <button onclick="loadDemoImage()" class="flex-1 py-3 px-5 rounded-xl bg-studio-card hover:bg-studio-hover border border-purple-400/35 text-purple-200 font-semibold text-sm butter">
+              Load Sample Photo
+            </button>
+          </div>
+          <p class="mt-4 text-[11px] text-gray-500">JPG, PNG, or WebP • 100% Private Local Processing</p>
+        </div>
+
+        <div id="drop-overlay" class="hidden absolute inset-3 rounded-2xl border-2 border-dashed border-purple-400 bg-purple-950/75 backdrop-blur-sm z-40 flex items-center justify-center">
+          <div class="text-center">
+            <p class="text-xl font-bold text-white">Drop photo into <span class="font-script text-3xl text-purple-300">Chitransh</span></p>
+            <p class="text-sm text-purple-300 mt-1">JPG, PNG, or WebP</p>
+          </div>
+        </div>
+
+        <div id="canvas-stage" class="hidden relative shadow-2xl">
+          <canvas id="main-canvas" class="block max-w-full max-h-full rounded-sm cursor-crosshair"></canvas>
+          <div id="compare-badge" class="hidden absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/80 border border-purple-400/50 text-[11px] font-mono text-purple-200 pointer-events-none">
+            SPLIT COMPARE • BEFORE | AFTER
+          </div>
+          <div id="crop-overlay" class="hidden absolute inset-0 pointer-events-none z-20">
+            <div id="crop-box" class="absolute border-2 border-fuchsia-400 shadow-[0_0_0_9999px_rgba(7,5,12,0.62)] pointer-events-auto cursor-move" style="left:10%;top:10%;width:80%;height:80%;">
+              <div class="grid grid-cols-3 grid-rows-3 w-full h-full pointer-events-none">
+                <div class="border-r border-b border-white/25"></div><div class="border-r border-b border-white/25"></div><div class="border-b border-white/25"></div>
+                <div class="border-r border-b border-white/25"></div><div class="border-r border-b border-white/25"></div><div class="border-b border-white/25"></div>
+                <div class="border-r border-b border-white/25"></div><div class="border-r border-b border-white/25"></div><div></div>
+              </div>
+              <button data-crop-handle="se" class="crop-handle absolute -right-2 -bottom-2 w-4 h-4 rounded-full bg-fuchsia-400 border-2 border-black cursor-nwse-resize"></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="compare-slider-wrap" class="hidden absolute bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 glass rounded-2xl px-4 py-2 border border-purple-400/40 flex items-center gap-3 z-30 w-64">
+          <span class="text-[10px] font-mono text-purple-200 shrink-0">Before</span>
+          <input id="compare-split-slider" type="range" min="0" max="100" value="50" oninput="state.compareSplit=+this.value; scheduleRender();" class="studio-slider" />
+          <span class="text-[10px] font-mono text-fuchsia-200 shrink-0">After</span>
+        </div>
+      </main>
+
+      <!-- DESKTOP RIGHT SIDEBAR -->
+      <aside class="hidden lg:flex w-80 shrink-0 bg-studio-panel border-l border-studio-border flex-col overflow-hidden z-20">
+        <div class="h-11 px-4 border-b border-studio-border flex items-center justify-between shrink-0">
+          <span id="desktop-panel-title" class="text-xs font-mono uppercase tracking-widest text-purple-300 font-semibold">Adjustments</span>
+          <div class="flex items-center gap-2">
+            <button onclick="autoEnhance()" class="text-[11px] text-fuchsia-300 hover:text-white butter-fast">Auto</button>
+            <button onclick="resetAdjustments()" class="text-[11px] text-gray-400 hover:text-purple-300 butter-fast">Reset</button>
+          </div>
+        </div>
+        <div id="desktop-panel-body" class="flex-1 overflow-y-auto p-4 space-y-5"></div>
+      </aside>
+
+      <!-- MOBILE SLIDE-UP BOTTOM SHEET -->
+      <div id="mobile-sheet" class="lg:hidden absolute left-0 right-0 bottom-16 max-h-[54vh] glass border-t border-purple-500/35 rounded-t-3xl z-30 bottom-sheet closed flex flex-col">
+        <div class="flex items-center justify-between px-5 py-3 border-b border-white/10 shrink-0">
+          <span id="mobile-panel-title" class="text-xs font-mono uppercase tracking-widest text-purple-300 font-semibold">Adjustments</span>
+          <div class="flex items-center gap-3">
+            <button onclick="resetAdjustments()" class="text-[11px] text-gray-400 hover:text-white">Reset</button>
+            <button onclick="closeMobileSheet()" class="p-1 text-gray-400 hover:text-white">✕</button>
+          </div>
+        </div>
+        <div id="mobile-panel-body" class="flex-1 overflow-y-auto p-4 space-y-5"></div>
+      </div>
+
+      <!-- MOBILE BOTTOM NAVIGATION -->
+      <nav class="lg:hidden h-16 shrink-0 glass border-t border-studio-border flex items-center justify-around px-1 z-40 absolute bottom-0 left-0 right-0">
+        <button data-mtool="adjust" onclick="openMobileTool('adjust')" class="mtool-btn flex flex-col items-center gap-1 px-2 py-1 text-[10px] text-purple-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+          Adjust
+        </button>
+        <button data-mtool="filters" onclick="openMobileTool('filters')" class="mtool-btn flex flex-col items-center gap-1 px-2 py-1 text-[10px] text-gray-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+          Filters
+        </button>
+        <button data-mtool="templates" onclick="openMobileTool('templates')" class="mtool-btn flex flex-col items-center gap-1 px-2 py-1 text-[10px] text-gray-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v6a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 2a1 1 0 011-1h4a1 1 0 011 1v2a1 1 0 01-1 1h-4a1 1 0 01-1-1v-2z"/></svg>
+          Templates
+        </button>
+        <button data-mtool="crop" onclick="openMobileTool('crop')" class="mtool-btn flex flex-col items-center gap-1 px-2 py-1 text-[10px] text-gray-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 2v14a2 2 0 002 2h14M2 6h14a2 2 0 012 2v14"/></svg>
+          Crop
+        </button>
+        <button data-mtool="text" onclick="openMobileTool('text')" class="mtool-btn flex flex-col items-center gap-1 px-2 py-1 text-[10px] text-gray-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M12 6v14m-4 0h8"/></svg>
+          Text
+        </button>
+        <button data-mtool="eraser" onclick="openMobileTool('eraser')" class="mtool-btn flex flex-col items-center gap-1 px-2 py-1 text-[10px] text-gray-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536-3.536a2 2 0 00-2.828 0L3.515 10.586a2 2 0 000 2.828l4.95 4.95A2 2 0 009.879 19H19v-2h-7.172l6.536-6.536a2 2 0 000-2.828z"/><path stroke-linecap="round" stroke-linejoin="round" d="M7 14l4 4"/></svg>
+          Eraser
+        </button>
+        <button data-mtool="layers" onclick="openMobileTool('layers')" class="mtool-btn flex flex-col items-center gap-1 px-2 py-1 text-[10px] text-gray-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          Layers
+        </button>
+      </nav>
+    </div>
   </section>
 
-  <!-- =========================================================
-       SCROLL-DOWN: GUIDELINES, PURPOSE & RESPONSIBILITIES
-       ========================================================= -->
-  <section id="guidelines" class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-    <!-- Subtle background glow -->
-    <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[620px] h-[300px] bg-purple-700/15 blur-[120px] rounded-full pointer-events-none"></div>
+  <!-- VIEW 3: FEATURES PAGE -->
+  <section id="view-features" class="view-section max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center mb-12">
+      <div class="font-script text-5xl text-purple-300 script-glow">Chitransh</div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Professional Features, Zero Cost</h2>
+      <p class="text-gray-400 text-sm sm:text-base mt-2 max-w-2xl mx-auto">Everything you need for color grading, typography, retouching, and social-ready exports directly in your browser.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="glass rounded-3xl p-6 butter neon-border-hover">
+        <h3 class="text-lg font-bold text-white mb-2">25+ Real-Time Adjustments</h3>
+        <p class="text-sm text-gray-400">Light, Color, and Detail &amp; Effects controls with instant HTML5 Canvas rendering.</p>
+      </div>
+      <div class="glass rounded-3xl p-6 butter neon-border-hover">
+        <h3 class="text-lg font-bold text-white mb-2">12+ Curated Filter Presets</h3>
+        <p class="text-sm text-gray-400">One-click grading with adjustable intensity including Vintage, Cinematic, Noir, Cyberpunk, and Fuji.</p>
+      </div>
+      <div class="glass rounded-3xl p-6 butter neon-border-hover">
+        <h3 class="text-lg font-bold text-white mb-2">13 Handwriting &amp; Script Fonts</h3>
+        <p class="text-sm text-gray-400">Add signatures, watermarks, and quotes with live clickable font previews.</p>
+      </div>
+      <div class="glass rounded-3xl p-6 butter neon-border-hover">
+        <h3 class="text-lg font-bold text-white mb-2">Multi-Layer Workflow</h3>
+        <p class="text-sm text-gray-400">Combine a base photo with image overlays and text layers, reorder, toggle visibility, and drag on canvas.</p>
+      </div>
+      <div class="glass rounded-3xl p-6 butter neon-border-hover">
+        <h3 class="text-lg font-bold text-white mb-2">Transform &amp; Custom Export</h3>
+        <p class="text-sm text-gray-400">Rotate, flip, crop ratios, resize canvas, and export PNG or JPG with custom dimensions.</p>
+      </div>
+      <div class="glass rounded-3xl p-6 butter neon-border-hover">
+        <h3 class="text-lg font-bold text-white mb-2">Desktop &amp; Mobile Adaptive</h3>
+        <p class="text-sm text-gray-400">Full desktop sidebar workspace plus a bottom-sheet touch interface on mobile.</p>
+      </div>
+    </div>
+  </section>
 
-    <div class="relative text-center mb-14">
-      <div class="font-script text-5xl sm:text-6xl bg-gradient-to-r from-white via-purple-200 to-fuchsia-400 bg-clip-text text-transparent script-glow">
+  <!-- VIEW 4: ABOUT PAGE -->
+  <section id="view-about" class="view-section max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="glass rounded-3xl p-8 sm:p-12 text-center border border-purple-500/25">
+      <div class="font-script text-6xl bg-gradient-to-r from-white via-purple-200 to-fuchsia-400 bg-clip-text text-transparent script-glow">
         Chitransh
       </div>
-      <p class="text-[11px] font-mono uppercase tracking-[0.3em] text-purple-400 mt-1">Guidelines, Purpose & Responsibilities</p>
-      <h2 class="mt-3 text-2xl sm:text-4xl font-extrabold text-white">Built for Creators. Guided by Privacy.</h2>
-      <p class="mt-3 text-sm sm:text-base text-gray-400 max-w-2xl mx-auto">
-        Please take a moment to understand why this platform exists, our commitment to protecting your privacy, and your responsibilities while editing images.
+      <p class="text-xs font-mono uppercase tracking-[0.28em] text-purple-400 mt-1 mb-6">About Pixel Studio</p>
+      <p class="text-gray-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+        <strong>Chitransh — PIXEL STUDIO</strong> runs 100% locally in your browser using HTML5 Canvas so your photos never leave your device.
       </p>
-    </div>
-
-    <!-- 3 Core Pillars Grid -->
-    <div class="relative grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
-      <!-- Purpose -->
-      <div class="glass rounded-3xl p-7 border border-purple-500/25">
-        <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-500/35 flex items-center justify-center text-purple-300 mb-4">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-        </div>
-        <h3 class="text-lg font-bold text-white mb-2">Purpose of This Website</h3>
-        <p class="text-sm text-gray-400 leading-relaxed">
-          <strong class="text-purple-200">Chitransh — PIXEL STUDIO</strong> was created to give everyone free, instant, Photoshop-inspired photo editing directly in the browser. No heavy downloads, no paid subscriptions, no mandatory sign-ups, and no watermarks.
-        </p>
-      </div>
-
-      <!-- Our Responsibilities -->
-      <div class="glass rounded-3xl p-7 border border-emerald-500/25">
-        <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-300 mb-4">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-        </div>
-        <h3 class="text-lg font-bold text-white mb-2">Our Responsibilities</h3>
-        <ul class="space-y-2 text-sm text-gray-400">
-          <li>• <strong class="text-gray-200">100% Privacy:</strong> Your images are processed strictly on your device and never uploaded to any server.</li>
-          <li>• <strong class="text-gray-200">Reliable Tools:</strong> Maintain crisp, real-time editing across mobile and desktop browsers.</li>
-          <li>• <strong class="text-gray-200">Free Access:</strong> Keep core editing features open and transparent.</li>
-        </ul>
-      </div>
-
-      <!-- User Responsibilities -->
-      <div class="glass rounded-3xl p-7 border border-fuchsia-500/25">
-        <div class="w-11 h-11 rounded-xl bg-fuchsia-500/15 border border-fuchsia-500/35 flex items-center justify-center text-fuchsia-300 mb-4">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg>
-        </div>
-        <h3 class="text-lg font-bold text-white mb-2">User Responsibilities</h3>
-        <ul class="space-y-2 text-sm text-gray-400">
-          <li>• <strong class="text-gray-200">Copyright Respect:</strong> Only edit images you own or have permission to modify.</li>
-          <li>• <strong class="text-gray-200">Ethical Use:</strong> Do not create misleading, harmful, or non-consensual content.</li>
-          <li>• <strong class="text-gray-200">Backup Originals:</strong> Keep a copy of your original photo locally before exporting.</li>
-        </ul>
+      <div class="mt-8">
+        <button onclick="navigate('editor')" class="px-7 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white font-semibold text-sm neon-shadow butter">
+          Open Photo Editor
+        </button>
       </div>
     </div>
+  </section>
 
-    <!-- Privacy & Acceptable Use FAQ Accordion -->
-    <div class="relative max-w-3xl mx-auto space-y-3">
+  <!-- VIEW 5: HELP & FAQ PAGE -->
+  <section id="view-faq" class="view-section max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center mb-10">
+      <div class="font-script text-5xl text-purple-300 script-glow">Chitransh</div>
+      <h2 class="text-3xl font-extrabold text-white mt-2">Help &amp; FAQ</h2>
+    </div>
+    <div class="space-y-3">
       <div class="glass rounded-2xl overflow-hidden">
         <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-white text-sm sm:text-base">
-          <span>Does Chitransh / PIXEL STUDIO store my photos?</span>
-          <span class="text-purple-400 text-xl">+</span>
+          <span>Are my photos uploaded to any server?</span><span class="text-purple-400 text-xl">+</span>
         </button>
-        <div class="hidden px-6 pb-4 text-sm text-gray-400">
-          No. All pixel calculations, filters, crops, text layers, and exports happen 100% locally in your browser using the HTML5 Canvas API. When you close the tab, your image data is cleared from memory.
-        </div>
+        <div class="hidden px-6 pb-4 text-sm text-gray-400">No. All editing happens 100% locally in your browser using HTML5 Canvas.</div>
       </div>
-
       <div class="glass rounded-2xl overflow-hidden">
         <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-white text-sm sm:text-base">
-          <span>Acceptable Use & Terms Summary</span>
-          <span class="text-purple-400 text-xl">+</span>
+          <span>How do I reposition text or image layers?</span><span class="text-purple-400 text-xl">+</span>
         </button>
-        <div class="hidden px-6 pb-4 text-sm text-gray-400">
-          By using this website, you agree to use its tools lawfully and ethically. You remain solely responsible for the content you import, edit, and export. We provide the software "as is" with no warranty against data loss caused by browser crashes—always keep backups of important files.
-        </div>
+        <div class="hidden px-6 pb-4 text-sm text-gray-400">Select a text or image overlay layer and drag it directly on the canvas or adjust X / Y in the Text panel.</div>
       </div>
-
       <div class="glass rounded-2xl overflow-hidden">
         <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-white text-sm sm:text-base">
-          <span>Desktop Keyboard Shortcuts</span>
-          <span class="text-purple-400 text-xl">+</span>
+          <span>What keyboard shortcuts are supported?</span><span class="text-purple-400 text-xl">+</span>
         </button>
         <div class="hidden px-6 pb-4 text-sm text-gray-400 font-mono space-y-1">
-          <div>Ctrl/Cmd + O — Open Image</div>
-          <div>Ctrl/Cmd + Z — Undo &nbsp;|&nbsp; Ctrl/Cmd + Y — Redo</div>
-          <div>Ctrl/Cmd + S — Open Export Modal</div>
-          <div>Spacebar — Toggle Before / After</div>
-          <div>+ / − — Zoom In / Out</div>
+          <div>Ctrl / Cmd + Z — Undo</div>
+          <div>Ctrl / Cmd + Y — Redo</div>
+          <div>Ctrl / Cmd + S — Open Export Modal</div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="border-t border-studio-border py-10 text-center">
-    <div class="font-script text-4xl bg-gradient-to-r from-white via-purple-200 to-fuchsia-400 bg-clip-text text-transparent script-glow">
-      Chitransh
-    </div>
-    <p class="mt-2 text-xs text-gray-500 font-mono tracking-wider uppercase">
-      Pixel Studio • Free &amp; Private Client-Side Photo Editor
-    </p>
+  <footer class="border-t border-studio-border py-8 text-center mt-auto">
+    <div class="font-script text-4xl bg-gradient-to-r from-white via-purple-200 to-fuchsia-400 bg-clip-text text-transparent script-glow">Chitransh</div>
+    <p class="mt-1 text-xs text-gray-500 font-mono tracking-wider uppercase">Pixel Studio • Free &amp; Private Client-Side Photo Editor</p>
   </footer>
 
-  <!-- =========================================================
-       EXPORT MODAL
-       ========================================================= -->
+  <!-- EXPORT MODAL -->
   <div id="export-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass rounded-3xl max-w-md w-full p-6 neon-shadow">
       <div class="flex items-center justify-between mb-5">
@@ -478,45 +680,86 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="text-xs text-gray-400 block mb-1">Width (px)</label>
-            <input type="number" id="export-width" class="w-full bg-studio-card border border-studio-border rounded-xl px-3 py-2 text-sm font-mono text-white" />
+            <input type="number" id="export-width" oninput="syncExportDimensions('w')" class="w-full bg-studio-card border border-studio-border rounded-xl px-3 py-2 text-sm font-mono text-white" />
           </div>
           <div>
             <label class="text-xs text-gray-400 block mb-1">Height (px)</label>
-            <input type="number" id="export-height" class="w-full bg-studio-card border border-studio-border rounded-xl px-3 py-2 text-sm font-mono text-white" />
+            <input type="number" id="export-height" oninput="syncExportDimensions('h')" class="w-full bg-studio-card border border-studio-border rounded-xl px-3 py-2 text-sm font-mono text-white" />
           </div>
         </div>
-        <button onclick="downloadExport()" class="w-full py-3 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-semibold neon-shadow transition">
+        <label class="flex items-center gap-2 text-xs text-gray-300 cursor-pointer select-none">
+          <input type="checkbox" id="export-aspect-lock" checked class="accent-purple-500 rounded" />
+          <span>Lock Aspect Ratio</span>
+        </label>
+        <button onclick="downloadExport()" class="w-full py-3 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-semibold neon-shadow butter">
           Download Finished Image
         </button>
       </div>
     </div>
   </div>
 
-  <!-- =========================================================
-       JAVASCRIPT ENGINE (24+ Real-Time Adjustments & Filters)
-       ========================================================= -->
+  <!-- KEYBOARD SHORTCUTS MODAL -->
+  <div id="shortcuts-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl max-w-md w-full p-6 neon-shadow">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-white">Keyboard Shortcuts</h3>
+        <button onclick="closeShortcutsModal()" class="p-1 text-gray-400 hover:text-white">✕</button>
+      </div>
+      <div class="space-y-2 text-xs font-mono text-gray-300">
+        <div class="flex justify-between py-1.5 border-b border-white/10"><span>Undo / Redo</span><span class="text-purple-300">Ctrl/Cmd + Z / Y</span></div>
+        <div class="flex justify-between py-1.5 border-b border-white/10"><span>Export Image</span><span class="text-purple-300">Ctrl/Cmd + S</span></div>
+        <div class="flex justify-between py-1.5 border-b border-white/10"><span>Hold Hand / Pan</span><span class="text-purple-300">Space</span></div>
+        <div class="flex justify-between py-1.5 border-b border-white/10"><span>Toggle Fullscreen</span><span class="text-purple-300">F</span></div>
+        <div class="flex justify-between py-1.5 border-b border-white/10"><span>Before / After Split</span><span class="text-purple-300">B</span></div>
+        <div class="flex justify-between py-1.5"><span>Zoom In / Out / Fit</span><span class="text-purple-300">+ / - / 0</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESIZE CANVAS MODAL -->
+  <div id="resize-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl max-w-sm w-full p-6 neon-shadow">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-white">Resize Canvas</h3>
+        <button onclick="closeResizeModal()" class="p-1 text-gray-400 hover:text-white">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs text-gray-400 block mb-1">Width (px)</label>
+            <input type="number" id="resize-width" min="64" max="4096" class="w-full bg-studio-card border border-studio-border rounded-xl px-3 py-2 text-sm font-mono text-white" />
+          </div>
+          <div>
+            <label class="text-xs text-gray-400 block mb-1">Height (px)</label>
+            <input type="number" id="resize-height" min="64" max="4096" class="w-full bg-studio-card border border-studio-border rounded-xl px-3 py-2 text-sm font-mono text-white" />
+          </div>
+        </div>
+        <button onclick="applyCanvasResize()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-sm font-semibold neon-shadow butter">
+          Apply Resize
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const DEFAULT_ADJUSTMENTS = {
-      // Light
-      exposure: 0, brightness: 0, contrast: 0, highlights: 0, shadows: 0, whites: 0, blacks: 0, gamma: 100,
-      // Color
-      saturation: 0, vibrance: 0, temperature: 0, tint: 0, hueRotate: 0, sepia: 0, redBal: 0, greenBal: 0, blueBal: 0,
-      // Detail & Effects
-      sharpness: 0, clarity: 0, blur: 0, vignette: 0, grain: 0, invert: 0, threshold: 0, posterize: 0,
+      brightness: 0, exposure: 0, contrast: 0, gamma: 100, highlights: 0, shadows: 0, whites: 0, blacks: 0,
+      saturation: 0, vibrance: 0, temperature: 0, tint: 0, hueRotate: 0, redBal: 0, greenBal: 0, blueBal: 0,
+      sharpness: 0, clarity: 0, vignette: 0, grain: 0, blur: 0, fade: 0, invert: 0, threshold: 0, posterize: 0, sepia: 0,
     };
 
     const ADJUSTMENT_GROUPS = [
       {
         title: 'Light',
         items: [
-          { key: 'exposure', label: 'Exposure', min: -100, max: 100 },
           { key: 'brightness', label: 'Brightness', min: -100, max: 100 },
+          { key: 'exposure', label: 'Exposure', min: -100, max: 100 },
           { key: 'contrast', label: 'Contrast', min: -100, max: 100 },
+          { key: 'gamma', label: 'Gamma', min: 50, max: 200 },
           { key: 'highlights', label: 'Highlights', min: -100, max: 100 },
           { key: 'shadows', label: 'Shadows', min: -100, max: 100 },
           { key: 'whites', label: 'Whites', min: -100, max: 100 },
           { key: 'blacks', label: 'Blacks', min: -100, max: 100 },
-          { key: 'gamma', label: 'Gamma', min: 50, max: 200 },
         ]
       },
       {
@@ -525,12 +768,11 @@
           { key: 'saturation', label: 'Saturation', min: -100, max: 100 },
           { key: 'vibrance', label: 'Vibrance', min: -100, max: 100 },
           { key: 'temperature', label: 'Temperature', min: -100, max: 100 },
-          { key: 'tint', label: 'Tint (G / M)', min: -100, max: 100 },
+          { key: 'tint', label: 'Tint', min: -100, max: 100 },
           { key: 'hueRotate', label: 'Hue Rotate', min: -180, max: 180 },
-          { key: 'sepia', label: 'Sepia', min: 0, max: 100 },
-          { key: 'redBal', label: 'Red Channel', min: -100, max: 100 },
-          { key: 'greenBal', label: 'Green Channel', min: -100, max: 100 },
-          { key: 'blueBal', label: 'Blue Channel', min: -100, max: 100 },
+          { key: 'redBal', label: 'Red Balance', min: -100, max: 100 },
+          { key: 'greenBal', label: 'Green Balance', min: -100, max: 100 },
+          { key: 'blueBal', label: 'Blue Balance', min: -100, max: 100 },
         ]
       },
       {
@@ -538,30 +780,75 @@
         items: [
           { key: 'sharpness', label: 'Sharpness', min: 0, max: 100 },
           { key: 'clarity', label: 'Clarity', min: -100, max: 100 },
-          { key: 'blur', label: 'Blur', min: 0, max: 20 },
           { key: 'vignette', label: 'Vignette', min: 0, max: 100 },
-          { key: 'grain', label: 'Film Grain', min: 0, max: 100 },
-          { key: 'invert', label: 'Invert Colors', min: 0, max: 100 },
+          { key: 'grain', label: 'Grain', min: 0, max: 100 },
+          { key: 'blur', label: 'Blur', min: 0, max: 20 },
+          { key: 'fade', label: 'Fade', min: 0, max: 100 },
+          { key: 'invert', label: 'Invert', min: 0, max: 100 },
           { key: 'threshold', label: 'Threshold (0=Off)', min: 0, max: 255 },
           { key: 'posterize', label: 'Posterize (0=Off)', min: 0, max: 16 },
+          { key: 'sepia', label: 'Sepia', min: 0, max: 100 },
         ]
       }
     ];
 
     const FILTER_PRESETS = [
-      { id: 'original', name: 'Original', desc: 'Unfiltered' },
+      { id: 'normal', name: 'Normal', desc: 'Original look' },
       { id: 'vintage', name: 'Vintage', desc: 'Warm faded' },
       { id: 'cinematic', name: 'Cinematic', desc: 'Teal & moody' },
-      { id: 'bw', name: 'B&W Noir', desc: 'Deep mono' },
-      { id: 'warm', name: 'Warm Golden', desc: 'Sunset glow' },
-      { id: 'cool', name: 'Cool Cyber', desc: 'Neon blue' },
-      { id: 'retro', name: 'Retro Fade', desc: 'Matte film' },
-      { id: 'hdr', name: 'HDR Pop', desc: 'Crisp detail' },
+      { id: 'bw', name: 'B&W', desc: 'Clean mono' },
+      { id: 'warm', name: 'Warm', desc: 'Golden glow' },
+      { id: 'cool', name: 'Cool', desc: 'Crisp blue' },
+      { id: 'retro', name: 'Retro', desc: 'Matte film' },
+      { id: 'hdr', name: 'HDR-Style', desc: 'Bold punch' },
       { id: 'softglow', name: 'Soft Glow', desc: 'Dreamy lift' },
-      { id: 'dramatic', name: 'Dramatic', desc: 'Bold punch' },
-      { id: 'sepiaClassic', name: 'Sepia Classic', desc: 'Archive tone' },
-      { id: 'matte', name: 'Matte', desc: 'Lifted blacks' },
+      { id: 'dramatic', name: 'Dramatic', desc: 'Deep contrast' },
+      { id: 'noir', name: 'Noir', desc: 'High-contrast' },
+      { id: 'cyberpunk', name: 'Cyberpunk', desc: 'Neon purple' },
+      { id: 'fuji', name: 'Fuji', desc: 'Velvia greens' },
     ];
+
+    const HANDWRITING_FONTS = [
+      { name: 'Great Vibes', label: 'Royal Script' },
+      { name: 'Alex Brush', label: 'Classic Brush' },
+      { name: 'Dancing Script', label: 'Flowing Cursive' },
+      { name: 'Pacifico', label: 'Retro Brush' },
+      { name: 'Caveat', label: 'Marker Note' },
+      { name: 'Indie Flower', label: 'Casual Pen' },
+      { name: 'Satisfy', label: 'Smooth Script' },
+      { name: 'Sacramento', label: 'Thin Signature' },
+      { name: 'Shadows Into Light', label: 'Neat Print' },
+      { name: 'Permanent Marker', label: 'Bold Marker' },
+      { name: 'Kalam', label: 'Natural Hand' },
+      { name: 'Yellowtail', label: 'Vintage Sign' },
+      { name: 'Allura', label: 'Elegant Flourish' },
+    ];
+
+    const PHOTO_TEMPLATES = [
+      { id: 'golden-hour', name: 'Golden Hour Glow', mood: 'Aesthetic', icon: '🌅', gradient: 'from-amber-500/80 via-orange-400/60 to-rose-500/50', filter: { id: 'warm', intensity: 65 }, adjustments: { exposure: 14, brightness: 8, contrast: 12, highlights: 15, shadows: 22, saturation: 18, vibrance: 28, temperature: 42, tint: 8, fade: 12, vignette: 20, sharpness: 15 }, overlay: 'radial-warm', frame: 'none', caption: '' },
+      { id: 'neon-cyberpunk', name: 'Neon Cyberpunk', mood: 'Night', icon: '⚡', gradient: 'from-fuchsia-600/85 via-purple-600/75 to-cyan-500/70', filter: { id: 'cyberpunk', intensity: 85 }, adjustments: { contrast: 32, saturation: 35, vibrance: 40, highlights: 20, shadows: -12, temperature: -24, tint: 38, blueBal: 24, redBal: 12, sharpness: 40, vignette: 35, grain: 10 }, overlay: 'cyber-split', frame: 'neon-thin', caption: '' },
+      { id: 'hot-sunset', name: 'Hot Sunset Fire', mood: 'Hot', icon: '🔥', gradient: 'from-red-600/85 via-orange-500/80 to-yellow-400/65', filter: { id: 'warm', intensity: 80 }, adjustments: { exposure: 6, contrast: 28, saturation: 42, vibrance: 36, temperature: 58, tint: 18, redBal: 28, highlights: 18, shadows: -16, blacks: -12, vignette: 48, sharpness: 22 }, overlay: 'sunset-fire', frame: 'none', caption: '' },
+      { id: 'teal-orange', name: 'Moody Teal & Orange', mood: 'Cinematic', icon: '🎬', gradient: 'from-teal-600/80 via-slate-800/80 to-orange-500/80', filter: { id: 'cinematic', intensity: 90 }, adjustments: { contrast: 26, highlights: 14, shadows: -18, whites: 10, blacks: -14, saturation: 14, vibrance: 24, temperature: 12, redBal: 16, blueBal: 22, sharpness: 28, vignette: 42, grain: 14 }, overlay: 'cinema-bars', frame: 'none', caption: 'CINEMA GRADE' },
+      { id: 'vintage-polaroid', name: 'Vintage Polaroid', mood: 'Retro', icon: '📸', gradient: 'from-stone-300/75 via-amber-200/60 to-orange-300/55', filter: { id: 'vintage', intensity: 75 }, adjustments: { brightness: 8, contrast: -12, saturation: -18, temperature: 22, tint: 6, fade: 34, blacks: 18, sepia: 20, grain: 32, vignette: 24 }, overlay: 'none', frame: 'polaroid', caption: 'Memories • Chitransh' },
+      { id: 'midnight-tokyo', name: 'Midnight Tokyo', mood: 'Night', icon: '🌃', gradient: 'from-indigo-900/90 via-blue-700/75 to-fuchsia-500/75', filter: { id: 'cool', intensity: 70 }, adjustments: { exposure: -8, contrast: 30, shadows: -20, highlights: 24, temperature: -36, tint: 28, saturation: 28, vibrance: 34, blueBal: 30, grain: 28, vignette: 52, sharpness: 30 }, overlay: 'tokyo-glow', frame: 'none', caption: '' },
+      { id: 'editorial-cover', name: 'Magazine Editorial', mood: 'Editorial', icon: '📰', gradient: 'from-zinc-200/80 via-neutral-500/70 to-zinc-900/90', filter: { id: 'hdr', intensity: 55 }, adjustments: { contrast: 36, clarity: 20, sharpness: 48, saturation: -22, whites: 18, blacks: -22, highlights: 12, shadows: -10, vignette: 28, grain: 8 }, overlay: 'none', frame: 'editorial', caption: 'PIXEL STUDIO • ISSUE 01' },
+      { id: 'dreamy-pastel', name: 'Dreamy Soft Pastel', mood: 'Aesthetic', icon: '🌸', gradient: 'from-pink-400/75 via-purple-300/65 to-sky-300/65', filter: { id: 'softglow', intensity: 80 }, adjustments: { brightness: 14, exposure: 10, contrast: -18, highlights: 20, shadows: 30, saturation: -8, vibrance: 18, tint: 24, temperature: -6, fade: 26, blur: 1, vignette: 10 }, overlay: 'pastel-mist', frame: 'thin-white', caption: '' },
+      { id: 'golden-noir', name: 'Golden Noir', mood: 'Cinematic', icon: '✨', gradient: 'from-yellow-500/70 via-zinc-700/85 to-black/95', filter: { id: 'noir', intensity: 85 }, adjustments: { contrast: 42, shadows: -28, highlights: 22, saturation: -88, sepia: 32, temperature: 28, vignette: 62, grain: 26, sharpness: 35 }, overlay: 'radial-gold', frame: 'none', caption: '' },
+      { id: 'summer-heatwave', name: 'Summer Heatwave', mood: 'Hot', icon: '☀️', gradient: 'from-yellow-400/85 via-orange-500/75 to-pink-500/70', filter: { id: 'warm', intensity: 55 }, adjustments: { exposure: 12, contrast: 22, saturation: 36, vibrance: 44, highlights: 24, shadows: 14, temperature: 48, redBal: 18, sharpness: 38, vignette: 16 }, overlay: 'radial-warm', frame: 'none', caption: '' },
+      { id: 'film-35mm', name: 'Film 35mm Fade', mood: 'Retro', icon: '🎞️', gradient: 'from-amber-700/75 via-stone-600/75 to-emerald-800/65', filter: { id: 'retro', intensity: 80 }, adjustments: { contrast: -8, exposure: 4, fade: 30, blacks: 22, highlights: -10, saturation: -14, temperature: 18, tint: -8, greenBal: 10, grain: 42, vignette: 34 }, overlay: 'none', frame: 'film-border', caption: 'KODAK 35MM • 400' },
+      { id: 'royal-velvet', name: 'Royal Velvet', mood: 'Aesthetic', icon: '👑', gradient: 'from-violet-700/90 via-purple-600/80 to-fuchsia-600/70', filter: { id: 'dramatic', intensity: 50 }, adjustments: { contrast: 24, highlights: 10, shadows: -18, saturation: 18, vibrance: 28, temperature: -16, tint: 28, blueBal: 18, redBal: 14, vignette: 46, sharpness: 24, grain: 12 }, overlay: 'royal-glow', frame: 'neon-thin', caption: '' }
+    ];
+
+    const mainCanvas = document.getElementById('main-canvas');
+    const mainCtx = mainCanvas.getContext('2d', { willReadFrequently: true });
+    const offscreen = document.createElement('canvas');
+    const offCtx = offscreen.getContext('2d', { willReadFrequently: true });
+    const eraserMaskCanvas = document.createElement('canvas');
+    const eraserMaskCtx = eraserMaskCanvas.getContext('2d');
+
+    let rafPending = false;
+    let historyStack = [];
+    let historyIndex = -1;
 
     let state = {
       activeTool: 'adjust',
@@ -570,34 +857,53 @@
       naturalW: 0,
       naturalH: 0,
       adjustments: { ...DEFAULT_ADJUSTMENTS },
-      filter: { id: 'original', intensity: 100 },
+      filter: { id: 'normal', intensity: 100 },
+      activeTemplateId: null,
+      templateFrame: 'none',
+      templateOverlay: 'none',
+      templateCaption: '',
       transform: { rotation: 0, flipH: false, flipV: false, cropRatio: 'free' },
+      eraser: { mode: 'similarity', size: 42, softness: 45, tolerance: 24, strength: 65 },
       layers: [],
       selectedLayerId: null,
       zoom: 1,
       zoomMode: 'fit',
+      panX: 0,
+      panY: 0,
+      panMode: false,
+      spaceHeld: false,
       compareOriginal: false,
+      compareSplit: 50,
+      cropMode: false,
+      cropBox: { x: 0.1, y: 0.1, w: 0.8, h: 0.8 },
       canvasBgIndex: 0,
       exportFormat: 'image/png',
+      exportRatio: 1,
     };
 
-    let historyStack = [];
-    let historyIndex = -1;
-    let rafPending = false;
+    function navigate(viewId) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('view-' + viewId);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const active = btn.dataset.nav === viewId;
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-purple-500/20', active);
+        btn.classList.toggle('border-purple-500/35', active);
+        btn.classList.toggle('text-gray-300', !active);
+        btn.classList.toggle('border-transparent', !active);
+      });
+      if (viewId === 'editor') {
+        renderToolPanel();
+        if (state.hasImage) scheduleRender();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-    const mainCanvas = document.getElementById('main-canvas');
-    const mainCtx = mainCanvas.getContext('2d', { willReadFrequently: true });
-    const offscreen = document.createElement('canvas');
-    const offCtx = offscreen.getContext('2d', { willReadFrequently: true });
-
-    function showToast(msg, type = 'info') {
-      const container = document.getElementById('toast-container');
-      const el = document.createElement('div');
-      const color = type === 'error' ? 'border-rose-500/50 text-rose-200' : type === 'success' ? 'border-emerald-500/50 text-emerald-200' : 'border-purple-500/40 text-purple-100';
-      el.className = `toast-item glass ${color} border px-4 py-2.5 rounded-xl text-xs font-medium shadow-xl`;
-      el.textContent = msg;
-      container.appendChild(el);
-      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 200); }, 2500);
+    function toggleMobileNav(forceClose = false) {
+      const el = document.getElementById('mobile-nav-drawer');
+      if (forceClose) el.classList.add('hidden');
+      else el.classList.toggle('hidden');
     }
 
     function toggleFaq(btn) {
@@ -607,13 +913,80 @@
       icon.textContent = content.classList.contains('hidden') ? '+' : '−';
     }
 
-    // Sample Photo Generator
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const color = type === 'error' ? 'border-rose-500/50 text-rose-200' : type === 'success' ? 'border-emerald-500/50 text-emerald-200' : 'border-purple-500/40 text-purple-100';
+      el.className = `toast-item glass ${color} border px-4 py-2.5 rounded-xl text-xs font-medium shadow-xl`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 2500);
+    }
+
+    function pushHistory() {
+      const snap = {
+        adjustments: { ...state.adjustments },
+        filter: { ...state.filter },
+        activeTemplateId: state.activeTemplateId,
+        templateFrame: state.templateFrame,
+        templateOverlay: state.templateOverlay,
+        templateCaption: state.templateCaption,
+        transform: { ...state.transform },
+        layers: state.layers.map(l => ({ ...l })),
+        selectedLayerId: state.selectedLayerId,
+        maskData: eraserMaskCanvas.width && eraserMaskCanvas.height ? eraserMaskCanvas.toDataURL() : null,
+      };
+      historyStack = historyStack.slice(0, historyIndex + 1);
+      historyStack.push(snap);
+      if (historyStack.length > 25) historyStack.shift();
+      historyIndex = historyStack.length - 1;
+    }
+
+    function applySnapshot(snap) {
+      state.adjustments = { ...snap.adjustments };
+      state.filter = { ...snap.filter };
+      state.activeTemplateId = snap.activeTemplateId;
+      state.templateFrame = snap.templateFrame;
+      state.templateOverlay = snap.templateOverlay;
+      state.templateCaption = snap.templateCaption;
+      state.transform = { ...snap.transform };
+      state.layers = snap.layers.map(l => ({ ...l }));
+      state.selectedLayerId = snap.selectedLayerId;
+      if (snap.maskData) {
+        const mImg = new Image();
+        mImg.onload = () => {
+          eraserMaskCtx.clearRect(0, 0, eraserMaskCanvas.width, eraserMaskCanvas.height);
+          eraserMaskCtx.drawImage(mImg, 0, 0, eraserMaskCanvas.width, eraserMaskCanvas.height);
+          scheduleRender();
+        };
+        mImg.src = snap.maskData;
+      } else {
+        eraserMaskCtx.clearRect(0, 0, eraserMaskCanvas.width, eraserMaskCanvas.height);
+        scheduleRender();
+      }
+      renderToolPanel();
+    }
+
+    function undo() {
+      if (historyIndex <= 0) { showToast('Nothing to undo'); return; }
+      historyIndex--;
+      applySnapshot(historyStack[historyIndex]);
+      showToast('Undid action');
+    }
+
+    function redo() {
+      if (historyIndex >= historyStack.length - 1) { showToast('Nothing to redo'); return; }
+      historyIndex++;
+      applySnapshot(historyStack[historyIndex]);
+      showToast('Redid action');
+    }
+
     function createDemoCanvas(w = 1200, h = 750) {
       const c = document.createElement('canvas');
       c.width = w; c.height = h;
       const ctx = c.getContext('2d');
       const sky = ctx.createLinearGradient(0, 0, 0, h * 0.72);
-      sky.addColorStop(0, '#120826'); sky.addColorStop(0.42, '#4c1d95'); sky.addColorStop(0.75, '#c026d3'); sky.addColorStop(1, '#fb923c');
+      sky.addColorStop(0, '#120826'); sky.addColorStop(0.42, '#4c1d95'); sky.addColorStop(0.76, '#c026d3'); sky.addColorStop(1, '#fb923c');
       ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
       const sun = ctx.createRadialGradient(w * 0.5, h * 0.52, 18, w * 0.5, h * 0.52, h * 0.3);
       sun.addColorStop(0, '#fef08a'); sun.addColorStop(0.35, 'rgba(251,146,60,0.72)'); sun.addColorStop(1, 'rgba(192,38,211,0)');
@@ -625,7 +998,7 @@
       for (let x = 0; x <= w; x += 50) ctx.lineTo(x, h * 0.68 + Math.sin(x * 0.009 + 1.2) * 35);
       ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
       const water = ctx.createLinearGradient(0, h * 0.72, 0, h);
-      water.addColorStop(0, 'rgba(192,132,252,0.38)'); water.addColorStop(1, 'rgba(6,6,11,0.96)');
+      water.addColorStop(0, 'rgba(192,132,252,0.38)'); water.addColorStop(1, 'rgba(7,6,11,0.96)');
       ctx.fillStyle = water; ctx.fillRect(0, h * 0.72, w, h * 0.28);
       ctx.fillStyle = 'rgba(254,240,138,0.5)';
       for (let i = 0; i < 16; i++) { const rw = 170 - i * 8; ctx.fillRect(w * 0.5 - rw / 2, h * 0.74 + i * 11, rw, 2.5); }
@@ -635,13 +1008,11 @@
     }
 
     function loadDemoImage() {
-      const demo = createDemoCanvas(1200, 750);
       const img = new Image();
       img.onload = () => setBaseImage(img, 'chitransh_sample.png');
-      img.src = demo.toDataURL('image/png');
+      img.src = createDemoCanvas(1200, 750).toDataURL('image/png');
     }
 
-    // Uploads
     function triggerBaseUpload() { document.getElementById('file-input-base').click(); }
     function triggerLayerUpload() { document.getElementById('file-input-layer').click(); }
 
@@ -655,7 +1026,7 @@
     });
 
     function handleImageFile(file, isBase) {
-      if (!file.type.startsWith('image/')) { showToast('Please choose a JPG, PNG, or WebP file.', 'error'); return; }
+      if (!file.type.startsWith('image/')) { showToast('Please select a JPG, PNG, or WebP image.', 'error'); return; }
       const reader = new FileReader();
       reader.onload = (ev) => {
         const img = new Image();
@@ -671,11 +1042,23 @@
       state.naturalH = img.naturalHeight || img.height;
       state.hasImage = true;
       state.adjustments = { ...DEFAULT_ADJUSTMENTS };
-      state.filter = { id: 'original', intensity: 100 };
+      state.filter = { id: 'normal', intensity: 100 };
+      state.activeTemplateId = null;
+      state.templateFrame = 'none';
+      state.templateOverlay = 'none';
+      state.templateCaption = '';
       state.transform = { rotation: 0, flipH: false, flipV: false, cropRatio: 'free' };
+      eraserMaskCanvas.width = state.naturalW;
+      eraserMaskCanvas.height = state.naturalH;
+      eraserMaskCtx.clearRect(0, 0, eraserMaskCanvas.width, eraserMaskCanvas.height);
       state.layers = [{ id: 'base', type: 'base', name: name || 'Background', visible: true, opacity: 100 }];
       state.selectedLayerId = 'base';
       state.zoomMode = 'fit';
+      state.zoom = 1;
+      state.panX = 0;
+      state.panY = 0;
+      historyStack = [];
+      historyIndex = -1;
 
       document.getElementById('editor-empty-state').classList.add('hidden');
       document.getElementById('canvas-stage').classList.remove('hidden');
@@ -683,10 +1066,10 @@
       pushHistory();
       scheduleRender();
       renderToolPanel();
+      saveAutosave();
       showToast(`Loaded ${name}`, 'success');
     }
 
-    // Drag & Drop
     const viewport = document.getElementById('canvas-viewport');
     const dropOverlay = document.getElementById('drop-overlay');
     viewport.addEventListener('dragover', (e) => { e.preventDefault(); dropOverlay.classList.remove('hidden'); });
@@ -696,26 +1079,35 @@
       if (e.dataTransfer.files[0]) handleImageFile(e.dataTransfer.files[0], true);
     });
 
-    // Layers
     function addImageLayer(img, name) {
       const id = 'img_' + Date.now();
-      state.layers.push({ id, type: 'image', name: name || 'Image Layer', visible: true, opacity: 100, img, x: 0.5, y: 0.5, scale: 0.45 });
+      state.layers.push({ id, type: 'image', name: name || 'Image Layer', visible: true, opacity: 100, img, x: 0.5, y: 0.5, scale: 0.42 });
       state.selectedLayerId = id;
       pushHistory(); scheduleRender(); renderToolPanel();
-      showToast('Added image layer', 'success');
+      showToast('Added image overlay layer', 'success');
     }
 
     function addTextLayer() {
-      if (!state.hasImage) { showToast('Open or load a sample photo first.', 'error'); return; }
+      if (!state.hasImage) { showToast('Upload or load a sample photo first.', 'error'); return; }
       const id = 'txt_' + Date.now();
       state.layers.push({
         id, type: 'text', name: 'Text Layer', visible: true, opacity: 100,
-        text: 'Chitransh', fontFamily: 'Great Vibes', fontSize: 82,
+        text: 'Chitransh', fontFamily: 'Great Vibes', fontSize: 84,
         color: '#f5d0fe', bold: false, italic: false, align: 'center',
         shadow: true, shadowColor: '#7c3aed', shadowBlur: 18, x: 0.5, y: 0.5
       });
       state.selectedLayerId = id;
       pushHistory(); scheduleRender(); renderToolPanel();
+    }
+
+    function duplicateLayer(id) {
+      const src = state.layers.find(x => x.id === id);
+      if (!src || src.id === 'base') return;
+      const copy = { ...src, id: src.type + '_' + Date.now(), name: src.name + ' Copy', x: Math.min(0.9, (src.x || 0.5) + 0.04), y: Math.min(0.9, (src.y || 0.5) + 0.04) };
+      state.layers.push(copy);
+      state.selectedLayerId = copy.id;
+      pushHistory(); scheduleRender(); renderToolPanel();
+      showToast('Layer duplicated', 'success');
     }
 
     function getSelectedLayer() { return state.layers.find(l => l.id === state.selectedLayerId) || null; }
@@ -734,7 +1126,210 @@
       pushHistory(); scheduleRender(); renderToolPanel();
     }
 
-    // Convolution Sharpen Helper
+    function resetAdjustments() {
+      state.adjustments = { ...DEFAULT_ADJUSTMENTS };
+      state.filter = { id: 'normal', intensity: 100 };
+      pushHistory(); scheduleRender(); renderToolPanel(); saveAutosave();
+      showToast('Adjustments reset');
+    }
+
+    function autoEnhance() {
+      if (!state.hasImage) { showToast('Upload or load a sample photo first.', 'error'); return; }
+      state.adjustments = {
+        ...DEFAULT_ADJUSTMENTS,
+        exposure: 10, contrast: 18, clarity: 22, vibrance: 26, highlights: -8, shadows: 14, sharpness: 24, vignette: 12
+      };
+      pushHistory(); scheduleRender(); renderToolPanel(); saveAutosave();
+      showToast('Auto Enhance applied', 'success');
+    }
+
+    function resetAllEditor() {
+      if (!state.hasImage) { showToast('Nothing to reset yet.', 'info'); return; }
+      state.adjustments = { ...DEFAULT_ADJUSTMENTS };
+      state.filter = { id: 'normal', intensity: 100 };
+      state.activeTemplateId = null;
+      state.templateFrame = 'none';
+      state.templateOverlay = 'none';
+      state.templateCaption = '';
+      state.transform = { rotation: 0, flipH: false, flipV: false, cropRatio: 'free' };
+      state.cropMode = false;
+      state.cropBox = { x: 0.1, y: 0.1, w: 0.8, h: 0.8 };
+      state.layers = state.layers.filter(l => l.id === 'base');
+      if (state.layers[0]) { state.layers[0].visible = true; state.layers[0].opacity = 100; }
+      state.selectedLayerId = 'base';
+      eraserMaskCtx.clearRect(0, 0, eraserMaskCanvas.width, eraserMaskCanvas.height);
+      resetZoom();
+      syncCropOverlay();
+      pushHistory(); scheduleRender(); renderToolPanel(); saveAutosave();
+      showToast('Reset all edits, layers, crop & eraser', 'success');
+    }
+
+    function toggleFullscreenEditor() {
+      const el = document.getElementById('view-editor');
+      if (!document.fullscreenElement) {
+        if (el.requestFullscreen) el.requestFullscreen().catch(() => showToast('Fullscreen not supported here', 'info'));
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function openShortcutsModal() { document.getElementById('shortcuts-modal').classList.remove('hidden'); }
+    function closeShortcutsModal() { document.getElementById('shortcuts-modal').classList.add('hidden'); }
+
+    function openResizeModal() {
+      if (!state.hasImage) { showToast('Upload or load a photo first.', 'error'); return; }
+      document.getElementById('resize-width').value = state.naturalW;
+      document.getElementById('resize-height').value = state.naturalH;
+      document.getElementById('resize-modal').classList.remove('hidden');
+    }
+    function closeResizeModal() { document.getElementById('resize-modal').classList.add('hidden'); }
+    function applyCanvasResize() {
+      const nw = Math.max(64, Math.min(4096, parseInt(document.getElementById('resize-width').value, 10) || state.naturalW));
+      const nh = Math.max(64, Math.min(4096, parseInt(document.getElementById('resize-height').value, 10) || state.naturalH));
+      const c = document.createElement('canvas');
+      c.width = nw; c.height = nh;
+      const ctx = c.getContext('2d');
+      renderToCanvas(c, ctx, true, nw, nh);
+      const img = new Image();
+      img.onload = () => {
+        state.baseImage = img;
+        state.naturalW = nw;
+        state.naturalH = nh;
+        state.adjustments = { ...DEFAULT_ADJUSTMENTS };
+        state.filter = { id: 'normal', intensity: 100 };
+        state.activeTemplateId = null; state.templateFrame = 'none'; state.templateOverlay = 'none'; state.templateCaption = '';
+        eraserMaskCanvas.width = nw; eraserMaskCanvas.height = nh;
+        eraserMaskCtx.clearRect(0, 0, nw, nh);
+        closeResizeModal();
+        pushHistory(); scheduleRender(); renderToolPanel(); saveAutosave();
+        showToast(`Resized canvas to ${nw}×${nh}`, 'success');
+      };
+      img.src = c.toDataURL('image/png');
+    }
+
+    function toggleCropOverlay(forceState = null) {
+      if (!state.hasImage) { showToast('Upload or load a photo first.', 'error'); return; }
+      state.cropMode = forceState !== null ? forceState : !state.cropMode;
+      syncCropOverlay();
+    }
+    function syncCropOverlay() {
+      const ov = document.getElementById('crop-overlay');
+      const box = document.getElementById('crop-box');
+      ov.classList.toggle('hidden', !state.cropMode);
+      box.style.left = (state.cropBox.x * 100) + '%';
+      box.style.top = (state.cropBox.y * 100) + '%';
+      box.style.width = (state.cropBox.w * 100) + '%';
+      box.style.height = (state.cropBox.h * 100) + '%';
+    }
+    function applyInteractiveCrop() {
+      if (!state.hasImage) return;
+      const c = document.createElement('canvas');
+      const sw = Math.max(32, Math.round(mainCanvas.width * state.cropBox.w));
+      const sh = Math.max(32, Math.round(mainCanvas.height * state.cropBox.h));
+      c.width = sw; c.height = sh;
+      c.getContext('2d').drawImage(
+        mainCanvas,
+        Math.round(mainCanvas.width * state.cropBox.x),
+        Math.round(mainCanvas.height * state.cropBox.y),
+        sw, sh, 0, 0, sw, sh
+      );
+      const img = new Image();
+      img.onload = () => {
+        state.baseImage = img;
+        state.naturalW = sw; state.naturalH = sh;
+        state.adjustments = { ...DEFAULT_ADJUSTMENTS };
+        state.filter = { id: 'normal', intensity: 100 };
+        state.activeTemplateId = null; state.templateFrame = 'none'; state.templateOverlay = 'none'; state.templateCaption = '';
+        state.transform = { rotation: 0, flipH: false, flipV: false, cropRatio: 'free' };
+        eraserMaskCanvas.width = sw; eraserMaskCanvas.height = sh;
+        eraserMaskCtx.clearRect(0, 0, sw, sh);
+        state.cropMode = false;
+        state.cropBox = { x: 0.1, y: 0.1, w: 0.8, h: 0.8 };
+        syncCropOverlay();
+        pushHistory(); scheduleRender(); renderToolPanel(); saveAutosave();
+        showToast('Crop applied', 'success');
+      };
+      img.src = c.toDataURL('image/png');
+    }
+
+    let cropDrag = null;
+    document.getElementById('crop-box').addEventListener('mousedown', (e) => {
+      e.stopPropagation();
+      const handle = e.target.dataset.cropHandle || 'move';
+      cropDrag = { handle, startX: e.clientX, startY: e.clientY, startBox: { ...state.cropBox } };
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!cropDrag) return;
+      const rect = mainCanvas.getBoundingClientRect();
+      const dx = (e.clientX - cropDrag.startX) / Math.max(1, rect.width);
+      const dy = (e.clientY - cropDrag.startY) / Math.max(1, rect.height);
+      const sb = cropDrag.startBox;
+      if (cropDrag.handle === 'move') {
+        state.cropBox.x = Math.max(0, Math.min(1 - sb.w, sb.x + dx));
+        state.cropBox.y = Math.max(0, Math.min(1 - sb.h, sb.y + dy));
+      } else {
+        state.cropBox.w = Math.max(0.15, Math.min(1 - sb.x, sb.w + dx));
+        state.cropBox.h = Math.max(0.15, Math.min(1 - sb.y, sb.h + dy));
+      }
+      syncCropOverlay();
+    });
+    window.addEventListener('mouseup', () => { cropDrag = null; });
+
+    const AUTOSAVE_KEY = 'chitransh_pixel_studio_autosave_v1';
+    function saveAutosave() {
+      if (!state.hasImage) return;
+      try {
+        const payload = {
+          ts: Date.now(),
+          adjustments: state.adjustments,
+          filter: state.filter,
+          activeTemplateId: state.activeTemplateId,
+          templateFrame: state.templateFrame,
+          templateOverlay: state.templateOverlay,
+          templateCaption: state.templateCaption,
+          transform: state.transform,
+          canvasBgIndex: state.canvasBgIndex,
+          baseDataUrl: state.baseImage ? state.baseImage.src : null
+        };
+        localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(payload));
+      } catch (_) {}
+    }
+    function checkAutosaveBanner() {
+      try {
+        const raw = localStorage.getItem(AUTOSAVE_KEY);
+        if (raw) document.getElementById('autosave-banner').classList.remove('hidden');
+      } catch (_) {}
+    }
+    function restoreAutosave() {
+      try {
+        const raw = localStorage.getItem(AUTOSAVE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (!data.baseDataUrl) return;
+        const img = new Image();
+        img.onload = () => {
+          navigate('editor');
+          setBaseImage(img, 'autosaved_photo.png');
+          state.adjustments = { ...DEFAULT_ADJUSTMENTS, ...(data.adjustments || {}) };
+          state.filter = data.filter || { id: 'normal', intensity: 100 };
+          state.activeTemplateId = data.activeTemplateId || null;
+          state.templateFrame = data.templateFrame || 'none';
+          state.templateOverlay = data.templateOverlay || 'none';
+          state.templateCaption = data.templateCaption || '';
+          state.transform = data.transform || { rotation: 0, flipH: false, flipV: false, cropRatio: 'free' };
+          state.canvasBgIndex = data.canvasBgIndex || 0;
+          scheduleRender(); renderToolPanel();
+          showToast('Restored autosaved session', 'success');
+        };
+        img.src = data.baseDataUrl;
+      } catch (_) { showToast('Could not restore autosave', 'error'); }
+    }
+    function clearAutosave() {
+      try { localStorage.removeItem(AUTOSAVE_KEY); } catch (_) {}
+      document.getElementById('autosave-banner').classList.add('hidden');
+      showToast('Autosave cleared');
+    }
+
     function applySharpen(imgData, w, h, amount) {
       const src = new Uint8ClampedArray(imgData.data);
       const dst = imgData.data;
@@ -743,19 +1338,13 @@
         for (let x = 1; x < w - 1; x++) {
           const i = (y * w + x) * 4;
           for (let c = 0; c < 3; c++) {
-            const val =
-              src[i + c] * (1 + 4 * k) -
-              src[i + c - 4] * k -
-              src[i + c + 4] * k -
-              src[i + c - w * 4] * k -
-              src[i + c + w * 4] * k;
+            const val = src[i + c] * (1 + 4 * k) - src[i + c - 4] * k - src[i + c + 4] * k - src[i + c - w * 4] * k - src[i + c + w * 4] * k;
             dst[i + c] = val < 0 ? 0 : val > 255 ? 255 : val;
           }
         }
       }
     }
 
-    // Real-Time Rendering Engine
     function scheduleRender() {
       if (rafPending || !state.hasImage) return;
       rafPending = true;
@@ -776,7 +1365,7 @@
       const baseH = isSwapped ? state.naturalW : state.naturalH;
 
       let sw = baseW, sh = baseH;
-      const ratioMap = { '1:1': 1, '4:5': 4 / 5, '16:9': 16 / 9, '4:3': 4 / 3 };
+      const ratioMap = { '1:1': 1, '4:5': 4 / 5, '16:9': 16 / 9 };
       if (ratioMap[state.transform.cropRatio]) {
         const targetR = ratioMap[state.transform.cropRatio];
         if (baseW / baseH > targetR) sw = Math.round(baseH * targetR);
@@ -805,7 +1394,10 @@
       offCtx.restore();
 
       targetCtx.clearRect(0, 0, outW, outH);
-      if (!isExport && state.compareOriginal) { targetCtx.drawImage(offscreen, 0, 0); return; }
+      if (!isExport && state.compareOriginal) {
+        targetCtx.drawImage(offscreen, 0, 0);
+        return;
+      }
 
       const baseLayer = state.layers.find(l => l.id === 'base');
       if (!baseLayer || baseLayer.visible) {
@@ -815,8 +1407,8 @@
 
         const bright = adj.brightness * 1.4;
         const exp = Math.pow(2, adj.exposure / 60);
-        const totalContrast = adj.contrast * 1.2 + adj.clarity * 0.5;
-        const cf = (259 * (totalContrast + 255)) / (255 * (259 - totalContrast));
+        const cf = (259 * (adj.contrast * 1.2 + 255)) / (255 * (259 - adj.contrast * 1.2));
+        const gammaInv = 1 / (adj.gamma / 100);
         const satF = 1 + adj.saturation / 100;
         const vibF = adj.vibrance / 100;
         const temp = adj.temperature * 0.65;
@@ -825,47 +1417,40 @@
         const shd = adj.shadows * 0.55;
         const whites = adj.whites * 0.45;
         const blacks = adj.blacks * 0.45;
-        const gammaInv = 1 / (adj.gamma / 100);
         const sepiaAmt = adj.sepia / 100;
+        const fadeAmt = adj.fade / 100;
         const invertAmt = adj.invert / 100;
         const grain = adj.grain * 0.65;
         const thresh = adj.threshold;
         const post = adj.posterize;
-
         const fId = state.filter.id;
         const fInt = state.filter.intensity / 100;
 
         for (let i = 0; i < d.length; i += 4) {
           let r = d[i], g = d[i + 1], b = d[i + 2];
 
-          // Exposure, Brightness, Channel Balance
           r = r * exp + bright + adj.redBal * 0.7;
           g = g * exp + bright + adj.greenBal * 0.7;
           b = b * exp + bright + adj.blueBal * 0.7;
 
-          // Temperature & Tint
           r += temp; b -= temp; g -= tint;
 
-          // Highlights, Shadows, Whites, Blacks
           const lum = (r + g + b) / 3;
           if (lum > 180) { const f = (lum - 180) / 75; r += whites * f; g += whites * f; b += whites * f; }
           if (lum > 135) { const f = (lum - 135) / 120; r += hi * f; g += hi * f; b += hi * f; }
           if (lum < 120) { const f = (120 - lum) / 120; r += shd * f; g += shd * f; b += shd * f; }
           if (lum < 65)  { const f = (65 - lum) / 65;   r += blacks * f; g += blacks * f; b += blacks * f; }
 
-          // Contrast + Clarity
           r = cf * (r - 128) + 128;
           g = cf * (g - 128) + 128;
           b = cf * (b - 128) + 128;
 
-          // Gamma
           if (adj.gamma !== 100) {
             r = 255 * Math.pow(Math.max(0, r / 255), gammaInv);
             g = 255 * Math.pow(Math.max(0, g / 255), gammaInv);
             b = 255 * Math.pow(Math.max(0, b / 255), gammaInv);
           }
 
-          // Saturation & Vibrance
           const gray = 0.299 * r + 0.587 * g + 0.114 * b;
           const vibBoost = 1 + vibF * (1 - (Math.max(r, g, b) - Math.min(r, g, b)) / 255);
           const totalSat = satF * vibBoost;
@@ -873,7 +1458,6 @@
           g = gray + (g - gray) * totalSat;
           b = gray + (b - gray) * totalSat;
 
-          // Sepia slider
           if (sepiaAmt > 0) {
             const sr = r * 0.393 + g * 0.769 + b * 0.189;
             const sg = r * 0.349 + g * 0.686 + b * 0.168;
@@ -881,33 +1465,35 @@
             r = r + (sr - r) * sepiaAmt; g = g + (sg - g) * sepiaAmt; b = b + (sb - b) * sepiaAmt;
           }
 
-          // Preset Filter
-          if (fId !== 'original' && fInt > 0) {
+          if (fadeAmt > 0) {
+            r = r + (140 - r) * (fadeAmt * 0.45) + fadeAmt * 18;
+            g = g + (140 - g) * (fadeAmt * 0.45) + fadeAmt * 18;
+            b = b + (148 - b) * (fadeAmt * 0.45) + fadeAmt * 22;
+          }
+
+          if (fId !== 'normal' && fInt > 0) {
             let fr = r, fg = g, fb = b;
-            if (fId === 'bw') fr = fg = fb = (gray - 128) * 1.15 + 128;
-            else if (fId === 'vintage') { fr = r * 1.05 + 18; fg = g * 0.98 + 8; fb = b * 0.78 + 14; }
-            else if (fId === 'cinematic') { fr = r * 0.94 - 4; fg = g + 5; fb = b * 1.16 + 14; }
+            if (fId === 'bw') fr = fg = fb = gray;
+            else if (fId === 'noir') fr = fg = fb = (gray - 128) * 1.45 + 120;
+            else if (fId === 'vintage') { fr = r * 1.06 + 16; fg = g * 0.98 + 8; fb = b * 0.78 + 14; }
+            else if (fId === 'cinematic') { fr = r * 0.92 - 4; fg = g + 6; fb = b * 1.18 + 16; }
             else if (fId === 'warm') { fr = r + 26; fg = g + 12; fb = b - 18; }
             else if (fId === 'cool') { fr = r - 18; fg = g + 4; fb = b + 28; }
             else if (fId === 'retro') { fr = r * 0.94 + 24; fg = g * 0.9 + 16; fb = b * 0.76 + 22; }
-            else if (fId === 'hdr') { fr = (r - 128) * 1.28 + 128; fg = (g - 128) * 1.28 + 128; fb = (b - 128) * 1.28 + 128; }
+            else if (fId === 'hdr') { fr = (r - 128) * 1.3 + 128; fg = (g - 128) * 1.3 + 128; fb = (b - 128) * 1.3 + 128; }
             else if (fId === 'softglow') { fr = r * 0.9 + 26; fg = g * 0.9 + 24; fb = b * 0.92 + 28; }
             else if (fId === 'dramatic') { fr = (r - 128) * 1.4 + 115; fg = (g - 128) * 1.4 + 115; fb = (b - 128) * 1.4 + 120; }
-            else if (fId === 'sepiaClassic') {
-              fr = r * 0.393 + g * 0.769 + b * 0.189; fg = r * 0.349 + g * 0.686 + b * 0.168; fb = r * 0.272 + g * 0.534 + b * 0.131;
-            }
-            else if (fId === 'matte') { fr = r * 0.88 + 26; fg = g * 0.88 + 24; fb = b * 0.88 + 30; }
+            else if (fId === 'cyberpunk') { fr = r * 1.15 + 18; fg = g * 0.85; fb = b * 1.35 + 32; }
+            else if (fId === 'fuji') { fr = r * 0.94; fg = g * 1.14 + 6; fb = b * 0.92 + 4; }
             r = r + (fr - r) * fInt; g = g + (fg - g) * fInt; b = b + (fb - b) * fInt;
           }
 
-          // Invert
           if (invertAmt > 0) {
             r = r + ((255 - r) - r) * invertAmt;
             g = g + ((255 - g) - g) * invertAmt;
             b = b + ((255 - b) - b) * invertAmt;
           }
 
-          // Posterize
           if (post >= 2) {
             const step = 255 / (post - 1);
             r = Math.round(r / step) * step;
@@ -915,13 +1501,11 @@
             b = Math.round(b / step) * step;
           }
 
-          // Threshold
           if (thresh > 0) {
             const v = (0.299 * r + 0.587 * g + 0.114 * b) >= thresh ? 255 : 0;
             r = g = b = v;
           }
 
-          // Grain
           if (grain > 0) {
             const n = (Math.random() - 0.5) * grain;
             r += n; g += n; b += n;
@@ -932,8 +1516,16 @@
           d[i + 2] = b < 0 ? 0 : b > 255 ? 255 : b;
         }
 
-        if (adj.sharpness > 0) applySharpen(imgData, outW, outH, adj.sharpness);
+        const totalSharp = Math.max(0, adj.sharpness + Math.max(0, adj.clarity * 0.5));
+        if (totalSharp > 0) applySharpen(imgData, outW, outH, totalSharp);
         offCtx.putImageData(imgData, 0, 0);
+
+        if (eraserMaskCanvas.width > 0 && eraserMaskCanvas.height > 0) {
+          offCtx.save();
+          offCtx.globalCompositeOperation = 'destination-out';
+          offCtx.drawImage(eraserMaskCanvas, 0, 0, outW, outH);
+          offCtx.restore();
+        }
 
         targetCtx.save();
         targetCtx.globalAlpha = (baseLayer ? baseLayer.opacity : 100) / 100;
@@ -944,87 +1536,289 @@
         targetCtx.drawImage(offscreen, 0, 0);
         targetCtx.restore();
 
-        // Vignette
+        if (!isExport && state.compareSplit < 100 && !document.getElementById('compare-slider-wrap').classList.contains('hidden')) {
+          const splitX = Math.round((state.compareSplit / 100) * outW);
+          const origCanvas = document.createElement('canvas');
+          origCanvas.width = outW; origCanvas.height = outH;
+          const oCtx = origCanvas.getContext('2d');
+          oCtx.save();
+          oCtx.translate(outW / 2, outH / 2);
+          if (state.transform.flipH) oCtx.scale(-1, 1);
+          if (state.transform.flipV) oCtx.scale(1, -1);
+          oCtx.rotate((rot * Math.PI) / 180);
+          oCtx.drawImage(img, -outW / 2, -outH / 2, outW, outH);
+          oCtx.restore();
+          targetCtx.save();
+          targetCtx.beginPath();
+          targetCtx.rect(0, 0, splitX, outH);
+          targetCtx.clip();
+          targetCtx.drawImage(origCanvas, 0, 0);
+          targetCtx.restore();
+          targetCtx.save();
+          targetCtx.strokeStyle = '#c084fc';
+          targetCtx.lineWidth = 2;
+          targetCtx.beginPath();
+          targetCtx.moveTo(splitX, 0); targetCtx.lineTo(splitX, outH);
+          targetCtx.stroke();
+          targetCtx.restore();
+        }
+
         if (adj.vignette > 0) {
           const vRad = Math.max(outW, outH) * 0.72;
           const vGrad = targetCtx.createRadialGradient(outW / 2, outH / 2, vRad * 0.3, outW / 2, outH / 2, vRad);
           vGrad.addColorStop(0, 'rgba(0,0,0,0)');
-          vGrad.addColorStop(1, `rgba(0,0,0,${(adj.vignette / 100) * 0.82})`);
+          vGrad.addColorStop(1, `rgba(0,0,0,${(adj.vignette / 100) * 0.85})`);
           targetCtx.fillStyle = vGrad;
           targetCtx.fillRect(0, 0, outW, outH);
         }
       }
 
-      // Overlay Image & Text Layers
-      state.layers.forEach(layer => {
-        if (!layer.visible || layer.id === 'base') return;
+      // Overlay Layers (Image & Text)
+      for (let i = 1; i < state.layers.length; i++) {
+        const l = state.layers[i];
+        if (!l.visible) continue;
         targetCtx.save();
-        targetCtx.globalAlpha = (layer.opacity ?? 100) / 100;
-        if (layer.type === 'image' && layer.img) {
-          const iw = outW * (layer.scale || 0.45);
-          const ih = iw * (layer.img.height / layer.img.width);
-          targetCtx.drawImage(layer.img, layer.x * outW - iw / 2, layer.y * outH - ih / 2, iw, ih);
-        } else if (layer.type === 'text') {
-          const scaledSize = Math.round((layer.fontSize || 64) * (outW / 900));
-          targetCtx.font = `${layer.italic ? 'italic ' : ''}${layer.bold ? '700 ' : '400 '}${scaledSize}px "${layer.fontFamily || 'Inter'}", sans-serif`;
-          targetCtx.fillStyle = layer.color || '#ffffff';
-          targetCtx.textAlign = layer.align || 'center';
+        targetCtx.globalAlpha = (l.opacity ?? 100) / 100;
+        if (l.type === 'image' && l.img) {
+          const lw = outW * (l.scale || 0.4);
+          const lh = lw * ((l.img.naturalHeight || l.img.height) / Math.max(1, l.img.naturalWidth || l.img.width));
+          targetCtx.drawImage(l.img, l.x * outW - lw / 2, l.y * outH - lh / 2, lw, lh);
+        } else if (l.type === 'text') {
+          const style = `${l.italic ? 'italic ' : ''}${l.bold ? '700 ' : ''}${l.fontSize || 64}px "${l.fontFamily || 'Great Vibes'}", cursive`;
+          targetCtx.font = style;
+          targetCtx.textAlign = l.align || 'center';
           targetCtx.textBaseline = 'middle';
-          if (layer.shadow) {
-            targetCtx.shadowColor = layer.shadowColor || '#7c3aed';
-            targetCtx.shadowBlur = layer.shadowBlur || 14;
+          targetCtx.fillStyle = l.color || '#ffffff';
+          if (l.shadow) {
+            targetCtx.shadowColor = l.shadowColor || '#7c3aed';
+            targetCtx.shadowBlur = l.shadowBlur || 16;
           }
-          targetCtx.fillText(layer.text || '', layer.x * outW, layer.y * outH);
+          targetCtx.fillText(l.text || '', l.x * outW, l.y * outH);
         }
         targetCtx.restore();
-      });
-    }
+      }
 
-    // Zoom & Compare
-    function applyZoom() {
-      const stage = document.getElementById('canvas-stage');
-      if (state.zoomMode === 'fit') {
-        stage.style.transform = 'scale(1)';
-        mainCanvas.style.maxWidth = '100%';
-        mainCanvas.style.maxHeight = 'calc(100vh - 120px)';
-        document.getElementById('zoom-readout').textContent = 'Fit';
-      } else {
-        mainCanvas.style.maxWidth = 'none';
-        mainCanvas.style.maxHeight = 'none';
-        stage.style.transform = `scale(${state.zoom})`;
-        document.getElementById('zoom-readout').textContent = Math.round(state.zoom * 100) + '%';
+      // Template Color Overlays
+      if (state.templateOverlay && state.templateOverlay !== 'none') {
+        targetCtx.save();
+        if (state.templateOverlay === 'radial-warm') {
+          const g = targetCtx.createRadialGradient(outW * 0.75, outH * 0.2, 10, outW * 0.75, outH * 0.2, outW * 0.7);
+          g.addColorStop(0, 'rgba(255, 196, 86, 0.28)'); g.addColorStop(0.5, 'rgba(255, 120, 40, 0.08)'); g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          targetCtx.globalCompositeOperation = 'screen'; targetCtx.fillStyle = g; targetCtx.fillRect(0, 0, outW, outH);
+        } else if (state.templateOverlay === 'sunset-fire') {
+          const g = targetCtx.createLinearGradient(0, 0, 0, outH);
+          g.addColorStop(0, 'rgba(255, 65, 25, 0.24)'); g.addColorStop(0.55, 'rgba(255, 140, 0, 0.12)'); g.addColorStop(1, 'rgba(70, 10, 40, 0.25)');
+          targetCtx.globalCompositeOperation = 'overlay'; targetCtx.fillStyle = g; targetCtx.fillRect(0, 0, outW, outH);
+        } else if (state.templateOverlay === 'cyber-split') {
+          const g = targetCtx.createLinearGradient(0, 0, outW, outH);
+          g.addColorStop(0, 'rgba(217, 70, 239, 0.24)'); g.addColorStop(0.5, 'rgba(0, 0, 0, 0)'); g.addColorStop(1, 'rgba(34, 211, 238, 0.24)');
+          targetCtx.globalCompositeOperation = 'screen'; targetCtx.fillStyle = g; targetCtx.fillRect(0, 0, outW, outH);
+        } else if (state.templateOverlay === 'tokyo-glow') {
+          const g = targetCtx.createLinearGradient(0, outH, outW, 0);
+          g.addColorStop(0, 'rgba(29, 78, 216, 0.26)'); g.addColorStop(1, 'rgba(232, 121, 249, 0.22)');
+          targetCtx.globalCompositeOperation = 'screen'; targetCtx.fillStyle = g; targetCtx.fillRect(0, 0, outW, outH);
+        } else if (state.templateOverlay === 'pastel-mist') {
+          const g = targetCtx.createLinearGradient(0, 0, outW, outH);
+          g.addColorStop(0, 'rgba(249, 168, 212, 0.18)'); g.addColorStop(1, 'rgba(186, 230, 253, 0.18)');
+          targetCtx.globalCompositeOperation = 'screen'; targetCtx.fillStyle = g; targetCtx.fillRect(0, 0, outW, outH);
+        } else if (state.templateOverlay === 'radial-gold') {
+          const g = targetCtx.createRadialGradient(outW * 0.5, outH * 0.45, outW * 0.05, outW * 0.5, outH * 0.45, outW * 0.72);
+          g.addColorStop(0, 'rgba(250, 204, 21, 0.14)'); g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          targetCtx.globalCompositeOperation = 'screen'; targetCtx.fillStyle = g; targetCtx.fillRect(0, 0, outW, outH);
+        } else if (state.templateOverlay === 'royal-glow') {
+          const g = targetCtx.createRadialGradient(outW * 0.5, outH * 0.25, 10, outW * 0.5, outH * 0.5, outW * 0.8);
+          g.addColorStop(0, 'rgba(192, 132, 252, 0.22)'); g.addColorStop(1, 'rgba(46, 16, 101, 0.25)');
+          targetCtx.globalCompositeOperation = 'overlay'; targetCtx.fillStyle = g; targetCtx.fillRect(0, 0, outW, outH);
+        } else if (state.templateOverlay === 'cinema-bars') {
+          const barH = Math.round(outH * 0.085);
+          targetCtx.fillStyle = '#050408';
+          targetCtx.fillRect(0, 0, outW, barH);
+          targetCtx.fillRect(0, outH - barH, outW, barH);
+        }
+        targetCtx.restore();
+      }
+
+      // Template Frames
+      if (state.templateFrame && state.templateFrame !== 'none') {
+        targetCtx.save();
+        if (state.templateFrame === 'polaroid') {
+          const side = Math.round(outW * 0.045);
+          const bottom = Math.round(outH * 0.14);
+          targetCtx.fillStyle = '#faf8f5';
+          targetCtx.fillRect(0, 0, outW, side);
+          targetCtx.fillRect(0, 0, side, outH);
+          targetCtx.fillRect(outW - side, 0, side, outH);
+          targetCtx.fillRect(0, outH - bottom, outW, bottom);
+          if (state.templateCaption) {
+            targetCtx.fillStyle = '#27272a';
+            targetCtx.font = `italic ${Math.round(outW * 0.036)}px "Dancing Script", cursive`;
+            targetCtx.textAlign = 'center';
+            targetCtx.fillText(state.templateCaption, outW / 2, outH - bottom * 0.42);
+          }
+        } else if (state.templateFrame === 'neon-thin') {
+          targetCtx.strokeStyle = '#c084fc';
+          targetCtx.lineWidth = Math.max(4, Math.round(outW * 0.01));
+          targetCtx.strokeRect(12, 12, outW - 24, outH - 24);
+        } else if (state.templateFrame === 'thin-white') {
+          targetCtx.strokeStyle = 'rgba(255,255,255,0.85)';
+          targetCtx.lineWidth = Math.max(4, Math.round(outW * 0.012));
+          targetCtx.strokeRect(16, 16, outW - 32, outH - 32);
+        } else if (state.templateFrame === 'editorial' || state.templateFrame === 'film-border') {
+          targetCtx.strokeStyle = '#f4f4f5';
+          targetCtx.lineWidth = Math.max(6, Math.round(outW * 0.02));
+          targetCtx.strokeRect(0, 0, outW, outH);
+          if (state.templateCaption) {
+            targetCtx.fillStyle = 'rgba(255,255,255,0.92)';
+            targetCtx.font = `700 ${Math.round(outW * 0.028)}px Inter, sans-serif`;
+            targetCtx.textAlign = 'center';
+            targetCtx.fillText(state.templateCaption, outW / 2, outH - Math.round(outH * 0.045));
+          }
+        }
+        targetCtx.restore();
       }
     }
-    function adjustZoom(d) { state.zoomMode = 'custom'; state.zoom = Math.max(0.25, Math.min(3, state.zoom + d)); applyZoom(); }
-    function resetZoom() { state.zoomMode = 'fit'; state.zoom = 1; applyZoom(); }
+
+    // Zoom & Pan
+    function applyZoom() {
+      const stage = document.getElementById('canvas-stage');
+      if (!state.hasImage) return;
+      const vp = viewport.getBoundingClientRect();
+      let scale = state.zoom;
+      if (state.zoomMode === 'fit') {
+        const fitW = (vp.width - 32) / Math.max(1, mainCanvas.width);
+        const fitH = (vp.height - 64) / Math.max(1, mainCanvas.height);
+        scale = Math.max(0.1, Math.min(1, fitW, fitH));
+      }
+      stage.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${scale})`;
+      const readout = document.getElementById('zoom-readout');
+      if (readout) readout.textContent = state.zoomMode === 'fit' ? 'Fit' : Math.round(scale * 100) + '%';
+    }
+    function adjustZoom(delta) {
+      const vp = viewport.getBoundingClientRect();
+      let cur = state.zoom;
+      if (state.zoomMode === 'fit') {
+        cur = Math.max(0.1, Math.min(1, (vp.width - 32) / Math.max(1, mainCanvas.width), (vp.height - 64) / Math.max(1, mainCanvas.height)));
+      }
+      state.zoomMode = 'custom';
+      state.zoom = Math.max(0.15, Math.min(4, cur + delta));
+      applyZoom();
+    }
+    function setZoomExact(z) { state.zoomMode = 'custom'; state.zoom = z; state.panX = 0; state.panY = 0; applyZoom(); }
+    function resetZoom() { state.zoomMode = 'fit'; state.zoom = 1; state.panX = 0; state.panY = 0; applyZoom(); }
+
+    function togglePanMode() {
+      state.panMode = !state.panMode;
+      document.getElementById('btn-pan').classList.toggle('border-purple-400', state.panMode);
+      document.getElementById('btn-pan').classList.toggle('text-purple-300', state.panMode);
+    }
+
     function toggleCompare() {
-      state.compareOriginal = !state.compareOriginal;
-      document.getElementById('compare-badge').classList.toggle('hidden', !state.compareOriginal);
-      document.getElementById('btn-compare').classList.toggle('bg-purple-500/20', state.compareOriginal);
+      if (!state.hasImage) { showToast('Load a photo first', 'error'); return; }
+      const wrap = document.getElementById('compare-slider-wrap');
+      const badge = document.getElementById('compare-badge');
+      const show = wrap.classList.contains('hidden');
+      wrap.classList.toggle('hidden', !show);
+      badge.classList.toggle('hidden', !show);
+      document.getElementById('btn-compare').classList.toggle('bg-purple-500/20', show);
       scheduleRender();
     }
+
     function cycleCanvasBg() {
-      state.canvasBgIndex = (state.canvasBgIndex + 1) % 3;
-      const vp = document.getElementById('canvas-viewport');
-      vp.classList.remove('bg-checkerboard', 'bg-[#06060b]', 'bg-neutral-200');
-      vp.classList.add(state.canvasBgIndex === 0 ? 'bg-checkerboard' : state.canvasBgIndex === 1 ? 'bg-[#06060b]' : 'bg-neutral-200');
+      const classes = ['bg-checkerboard', 'bg-dark-solid', 'bg-light-solid'];
+      state.canvasBgIndex = (state.canvasBgIndex + 1) % classes.length;
+      viewport.classList.remove(...classes);
+      viewport.classList.add(classes[state.canvasBgIndex]);
     }
 
-    // Canvas Layer Dragging
-    let draggingLayer = false;
-    function getNormPos(e) {
+    // Canvas Pointer Interaction (Eraser & Layer Drag & Pan)
+    let pointerAction = null;
+    const eraserCursor = document.getElementById('eraser-cursor');
+
+    function getCanvasCoords(e) {
       const rect = mainCanvas.getBoundingClientRect();
-      const cx = e.touches ? e.touches[0].clientX : e.clientX;
-      const cy = e.touches ? e.touches[0].clientY : e.clientY;
-      return { x: Math.max(0, Math.min(1, (cx - rect.left) / rect.width)), y: Math.max(0, Math.min(1, (cy - rect.top) / rect.height)) };
+      return {
+        x: ((e.clientX - rect.left) / Math.max(1, rect.width)) * eraserMaskCanvas.width,
+        y: ((e.clientY - rect.top) / Math.max(1, rect.height)) * eraserMaskCanvas.height,
+        nx: (e.clientX - rect.left) / Math.max(1, rect.width),
+        ny: (e.clientY - rect.top) / Math.max(1, rect.height),
+      };
     }
-    mainCanvas.addEventListener('mousedown', (e) => { const l = getSelectedLayer(); if (l && l.id !== 'base') { draggingLayer = true; const p = getNormPos(e); l.x = p.x; l.y = p.y; scheduleRender(); } });
-    window.addEventListener('mousemove', (e) => { if (!draggingLayer) return; const l = getSelectedLayer(); if (l && l.id !== 'base') { const p = getNormPos(e); l.x = p.x; l.y = p.y; scheduleRender(); } });
-    window.addEventListener('mouseup', () => { if (draggingLayer) { draggingLayer = false; pushHistory(); } });
 
-    // Panel Rendering
+    mainCanvas.addEventListener('pointerdown', (e) => {
+      if (!state.hasImage) return;
+      if (state.panMode || state.spaceHeld) {
+        pointerAction = { type: 'pan', startX: e.clientX - state.panX, startY: e.clientY - state.panY };
+        return;
+      }
+      if (state.activeTool === 'eraser') {
+        const pt = getCanvasCoords(e);
+        pointerAction = { type: 'erase', lastX: pt.x, lastY: pt.y };
+        paintEraser(pt.x, pt.y, pt.x, pt.y);
+        scheduleRender();
+        return;
+      }
+      const layer = getSelectedLayer();
+      if (layer && layer.id !== 'base') {
+        pointerAction = { type: 'layer', layer };
+      }
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (state.activeTool === 'eraser' && state.hasImage) {
+        const r = Math.max(8, state.eraser.size * 0.6);
+        eraserCursor.style.display = 'block';
+        eraserCursor.style.left = e.clientX + 'px';
+        eraserCursor.style.top = e.clientY + 'px';
+        eraserCursor.style.width = r + 'px';
+        eraserCursor.style.height = r + 'px';
+      } else {
+        eraserCursor.style.display = 'none';
+      }
+      if (!pointerAction) return;
+      if (pointerAction.type === 'pan') {
+        state.panX = e.clientX - pointerAction.startX;
+        state.panY = e.clientY - pointerAction.startY;
+        applyZoom();
+      } else if (pointerAction.type === 'erase') {
+        const pt = getCanvasCoords(e);
+        paintEraser(pointerAction.lastX, pointerAction.lastY, pt.x, pt.y);
+        pointerAction.lastX = pt.x; pointerAction.lastY = pt.y;
+        scheduleRender();
+      } else if (pointerAction.type === 'layer') {
+        const pt = getCanvasCoords(e);
+        pointerAction.layer.x = Math.max(0.05, Math.min(0.95, pt.nx));
+        pointerAction.layer.y = Math.max(0.05, Math.min(0.95, pt.ny));
+        scheduleRender();
+      }
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (!pointerAction) return;
+      if (pointerAction.type === 'erase' || pointerAction.type === 'layer') {
+        pushHistory();
+        saveAutosave();
+      }
+      pointerAction = null;
+    });
+
+    function paintEraser(x0, y0, x1, y1) {
+      eraserMaskCtx.save();
+      eraserMaskCtx.lineCap = 'round';
+      eraserMaskCtx.lineJoin = 'round';
+      eraserMaskCtx.lineWidth = state.eraser.size;
+      eraserMaskCtx.globalAlpha = Math.max(0.1, state.eraser.strength / 100);
+      eraserMaskCtx.strokeStyle = 'rgba(0,0,0,1)';
+      eraserMaskCtx.beginPath();
+      eraserMaskCtx.moveTo(x0, y0);
+      eraserMaskCtx.lineTo(x1, y1);
+      eraserMaskCtx.stroke();
+      eraserMaskCtx.restore();
+    }
+
+    // Tool Selection & Panels
     function selectTool(tool) {
       state.activeTool = tool;
+      toggleCropOverlay(tool === 'crop' ? state.cropMode : false);
       document.querySelectorAll('.tool-btn').forEach(btn => {
         const active = btn.dataset.tool === tool;
         btn.classList.toggle('text-purple-300', active);
@@ -1037,241 +1831,288 @@
     }
 
     function openMobileTool(tool) {
-      state.activeTool = tool;
+      selectTool(tool);
       document.querySelectorAll('.mtool-btn').forEach(b => {
-        b.classList.toggle('text-purple-400', b.dataset.mtool === tool);
-        b.classList.toggle('text-gray-400', b.dataset.mtool !== tool);
+        const active = b.dataset.mtool === tool;
+        b.classList.toggle('text-purple-400', active);
+        b.classList.toggle('text-gray-400', !active);
       });
-      renderToolPanel();
-      const sheet = document.getElementById('mobile-sheet');
-      sheet.classList.remove('closed'); sheet.classList.add('open');
+      document.getElementById('mobile-sheet').classList.remove('closed');
+      document.getElementById('mobile-sheet').classList.add('open');
     }
+
     function closeMobileSheet() {
-      const sheet = document.getElementById('mobile-sheet');
-      sheet.classList.remove('open'); sheet.classList.add('closed');
+      document.getElementById('mobile-sheet').classList.remove('open');
+      document.getElementById('mobile-sheet').classList.add('closed');
     }
 
     function renderToolPanel() {
-      const titles = { adjust: 'Adjustments (25)', filters: 'Presets & Filters', crop: 'Crop & Transform', text: 'Text Engine', layers: 'Layers' };
-      const html = buildToolHTML(state.activeTool);
-      document.getElementById('desktop-panel-title').textContent = titles[state.activeTool];
-      document.getElementById('mobile-panel-title').textContent = titles[state.activeTool];
+      const titles = {
+        adjust: 'Adjustments', filters: 'Filter Presets', templates: 'Templates',
+        crop: 'Transform & Crop', text: 'Text & Fonts', eraser: 'Smart Eraser', layers: 'Layers'
+      };
+      const title = titles[state.activeTool] || 'Adjustments';
+      document.getElementById('desktop-panel-title').textContent = title;
+      document.getElementById('mobile-panel-title').textContent = title;
+      const html = buildToolPanelHtml(state.activeTool);
       document.getElementById('desktop-panel-body').innerHTML = html;
       document.getElementById('mobile-panel-body').innerHTML = html;
     }
 
-    function buildToolHTML(tool) {
+    function buildToolPanelHtml(tool) {
       if (tool === 'adjust') {
-        return ADJUSTMENT_GROUPS.map(g => `
-          <div class="space-y-3 pb-3 border-b border-white/10 last:border-0">
-            <h4 class="text-[10px] font-mono uppercase tracking-[0.2em] text-purple-400 font-semibold">${g.title}</h4>
-            ${g.items.map(m => `
-              <div>
-                <div class="flex justify-between text-xs mb-1">
-                  <span class="text-gray-300 font-medium">${m.label}</span>
-                  <span id="val-${m.key}" class="font-mono text-purple-300">${state.adjustments[m.key]}</span>
-                </div>
-                <input type="range" min="${m.min}" max="${m.max}" value="${state.adjustments[m.key]}"
-                  oninput="updateAdjustment('${m.key}', this.value)"
-                  onchange="pushHistory()"
-                  class="studio-slider" />
-              </div>
-            `).join('')}
-          </div>
-        `).join('');
+        return ADJUSTMENT_GROUPS.map(grp => `
+          <div class="space-y-3">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-purple-300 border-b border-white/10 pb-1">${grp.title}</div>
+            ${grp.items.map(it => {
+              const val = state.adjustments[it.key];
+              return `
+                <div>
+                  <div class="flex justify-between text-xs mb-1">
+                    <span class="text-gray-300">${it.label}</span>
+                    <span class="font-mono text-purple-300">${val}</span>
+                  </div>
+                  <input type="range" min="${it.min}" max="${it.max}" value="${val}" class="studio-slider"
+                    oninput="state.adjustments['${it.key}']=+this.value; this.previousElementSibling.lastElementChild.textContent=this.value; scheduleRender();"
+                    onchange="pushHistory(); saveAutosave();" />
+                </div>`;
+            }).join('')}
+          </div>`).join('');
       }
+
       if (tool === 'filters') {
         return `
-          <div class="grid grid-cols-2 gap-2">
-            ${FILTER_PRESETS.map(f => `
-              <button onclick="setFilter('${f.id}')" class="p-2.5 rounded-xl text-left border transition ${state.filter.id === f.id ? 'border-purple-400 bg-purple-500/20 text-white' : 'border-studio-border bg-studio-card text-gray-300 hover:bg-studio-hover'}">
-                <div class="text-xs font-semibold">${f.name}</div>
-                <div class="text-[10px] text-gray-400 mt-0.5">${f.desc}</div>
-              </button>
-            `).join('')}
-          </div>
-          <div class="pt-3 border-t border-white/10">
-            <div class="flex justify-between text-xs mb-1.5">
-              <span class="text-gray-300">Intensity</span>
-              <span id="val-filter-int" class="font-mono text-purple-300">${state.filter.intensity}%</span>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-gray-300">Intensity</span>
+                <span class="font-mono text-purple-300">${state.filter.intensity}%</span>
+              </div>
+              <input type="range" min="0" max="100" value="${state.filter.intensity}" class="studio-slider"
+                oninput="state.filter.intensity=+this.value; this.previousElementSibling.lastElementChild.textContent=this.value+'%'; scheduleRender();"
+                onchange="pushHistory(); saveAutosave();" />
             </div>
-            <input type="range" min="0" max="100" value="${state.filter.intensity}"
-              oninput="state.filter.intensity=+this.value; document.querySelectorAll('#val-filter-int').forEach(e=>e.textContent=this.value+'%'); scheduleRender();"
-              onchange="pushHistory()" class="studio-slider" />
-          </div>
-        `;
-      }
-      if (tool === 'crop') {
-        const ratios = ['free', '1:1', '4:5', '16:9', '4:3'];
-        return `
-          <div>
-            <p class="text-[10px] text-purple-400 uppercase font-mono tracking-widest mb-2">Aspect Ratio</p>
-            <div class="grid grid-cols-3 gap-2">
-              ${ratios.map(r => `<button onclick="state.transform.cropRatio='${r}'; pushHistory(); scheduleRender(); renderToolPanel();" class="py-2 rounded-xl text-xs font-semibold border uppercase ${state.transform.cropRatio===r?'border-purple-400 bg-purple-500/20 text-white':'border-studio-border bg-studio-card text-gray-300'}">${r}</button>`).join('')}
-            </div>
-          </div>
-          <div class="pt-3 border-t border-white/10">
-            <p class="text-[10px] text-purple-400 uppercase font-mono tracking-widest mb-2">Rotate & Flip</p>
             <div class="grid grid-cols-2 gap-2">
-              <button onclick="state.transform.rotation-=90; pushHistory(); scheduleRender();" class="py-2.5 rounded-xl bg-studio-card hover:bg-studio-hover border border-studio-border text-xs font-medium">↺ Rotate -90°</button>
-              <button onclick="state.transform.rotation+=90; pushHistory(); scheduleRender();" class="py-2.5 rounded-xl bg-studio-card hover:bg-studio-hover border border-studio-border text-xs font-medium">↻ Rotate +90°</button>
-              <button onclick="state.transform.flipH=!state.transform.flipH; pushHistory(); scheduleRender();" class="py-2.5 rounded-xl bg-studio-card hover:bg-studio-hover border border-studio-border text-xs font-medium">⇄ Flip H</button>
-              <button onclick="state.transform.flipV=!state.transform.flipV; pushHistory(); scheduleRender();" class="py-2.5 rounded-xl bg-studio-card hover:bg-studio-hover border border-studio-border text-xs font-medium">⇅ Flip V</button>
+              ${FILTER_PRESETS.map(p => {
+                const active = state.filter.id === p.id;
+                return `<button onclick="state.filter.id='${p.id}'; pushHistory(); scheduleRender(); renderToolPanel(); saveAutosave();"
+                  class="p-2.5 rounded-xl text-left border butter-fast ${active ? 'border-fuchsia-400 bg-purple-500/20 text-white' : 'border-studio-border bg-studio-card text-gray-300 hover:border-purple-400/40'}">
+                  <div class="text-xs font-semibold">${p.name}</div>
+                  <div class="text-[10px] text-gray-400">${p.desc}</div>
+                </button>`;
+              }).join('')}
             </div>
-          </div>
-        `;
+          </div>`;
       }
-      if (tool === 'text') {
-        const l = getSelectedLayer();
-        const isText = l && l.type === 'text';
+
+      if (tool === 'templates') {
         return `
-          <button onclick="addTextLayer()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-xs font-semibold neon-shadow">
-            + Add Text Layer
-          </button>
-          ${isText ? `
-            <div class="space-y-3 pt-3 border-t border-white/10">
-              <input type="text" value="${l.text}" oninput="updateTextProp('text', this.value)" class="w-full bg-studio-card border border-studio-border rounded-xl px-3 py-2 text-sm text-white" />
-              <div class="grid grid-cols-2 gap-2">
-                <select onchange="updateTextProp('fontFamily', this.value)" class="bg-studio-card border border-studio-border rounded-xl px-2 py-2 text-xs text-white">
-                  ${['Great Vibes', 'Inter', 'Georgia', 'Courier New', 'Impact', 'Arial'].map(f => `<option value="${f}" ${l.fontFamily===f?'selected':''}>${f}</option>`).join('')}
-                </select>
-                <input type="color" value="${l.color}" oninput="updateTextProp('color', this.value)" class="w-full h-9 rounded-xl bg-studio-card border border-studio-border cursor-pointer" />
-              </div>
-              <div>
-                <div class="flex justify-between text-xs mb-1"><span>Size</span><span class="font-mono text-purple-300">${l.fontSize}px</span></div>
-                <input type="range" min="18" max="180" value="${l.fontSize}" oninput="updateTextProp('fontSize', +this.value)" class="studio-slider" />
-              </div>
-              <div class="flex gap-2">
-                <button onclick="updateTextProp('bold', !${l.bold}); renderToolPanel();" class="flex-1 py-2 rounded-lg text-xs font-bold border ${l.bold?'border-purple-400 bg-purple-500/20':'border-studio-border bg-studio-card'}">B</button>
-                <button onclick="updateTextProp('italic', !${l.italic}); renderToolPanel();" class="flex-1 py-2 rounded-lg text-xs italic border ${l.italic?'border-purple-400 bg-purple-500/20':'border-studio-border bg-studio-card'}">I</button>
-                <button onclick="updateTextProp('shadow', !${l.shadow}); renderToolPanel();" class="flex-1 py-2 rounded-lg text-xs border ${l.shadow?'border-purple-400 bg-purple-500/20':'border-studio-border bg-studio-card'}">Glow</button>
-              </div>
-              <p class="text-[11px] text-gray-400">Drag the text directly on the canvas to reposition it.</p>
-            </div>
-          ` : `<p class="text-xs text-gray-400 text-center py-4">Add a text layer to add cursive watermarks or titles.</p>`}
-        `;
-      }
-      if (tool === 'layers') {
-        const rev = [...state.layers].reverse();
-        const sel = getSelectedLayer();
-        return `
-          <div class="grid grid-cols-2 gap-2">
-            <button onclick="triggerLayerUpload()" class="py-2 rounded-xl bg-studio-card hover:bg-studio-hover border border-studio-border text-xs font-medium">+ Image Layer</button>
-            <button onclick="addTextLayer()" class="py-2 rounded-xl bg-studio-card hover:bg-studio-hover border border-studio-border text-xs font-medium">+ Text Layer</button>
-          </div>
-          <div class="space-y-2 pt-2">
-            ${rev.map(l => `
-              <div onclick="state.selectedLayerId='${l.id}'; renderToolPanel();" class="p-2.5 rounded-xl border flex items-center justify-between cursor-pointer ${state.selectedLayerId===l.id?'border-purple-400 bg-purple-500/15':'border-studio-border bg-studio-card'}">
-                <div class="flex items-center gap-2 min-w-0">
-                  <button onclick="event.stopPropagation(); toggleLayerVisibility('${l.id}')" class="text-xs ${l.visible?'text-purple-300':'text-gray-600'}">${l.visible?'👁':'🚫'}</button>
-                  <span class="text-xs font-medium truncate">${l.type==='text'?'T: '+l.text:l.name}</span>
-                </div>
-                ${l.id!=='base' ? `
-                  <div class="flex items-center gap-1">
-                    <button onclick="event.stopPropagation(); moveLayer('${l.id}', 1)" class="px-1 text-xs text-gray-400 hover:text-white">↑</button>
-                    <button onclick="event.stopPropagation(); moveLayer('${l.id}', -1)" class="px-1 text-xs text-gray-400 hover:text-white">↓</button>
-                    <button onclick="event.stopPropagation(); deleteLayer('${l.id}')" class="px-1 text-xs text-rose-400 hover:text-rose-300">✕</button>
+          <div class="space-y-2.5">
+            <button onclick="state.activeTemplateId=null; state.templateFrame='none'; state.templateOverlay='none'; state.templateCaption=''; pushHistory(); scheduleRender(); renderToolPanel();"
+              class="w-full py-2 rounded-xl text-xs font-semibold bg-studio-card border border-white/10 text-gray-300 hover:text-white">Clear Template</button>
+            <div class="grid grid-cols-2 gap-2.5">
+              ${PHOTO_TEMPLATES.map(t => {
+                const active = state.activeTemplateId === t.id;
+                return `<button onclick="applyTemplate('${t.id}')" class="rounded-2xl overflow-hidden border text-left butter-fast ${active ? 'border-fuchsia-400 ring-2 ring-fuchsia-500/40' : 'border-studio-border'}">
+                  <div class="h-14 bg-gradient-to-br ${t.gradient} flex items-center justify-center text-2xl">${t.icon}</div>
+                  <div class="p-2 bg-studio-card">
+                    <div class="text-xs font-semibold text-white truncate">${t.name}</div>
+                    <div class="text-[10px] text-purple-300">${t.mood}</div>
                   </div>
-                `:''}
-              </div>
-            `).join('')}
-          </div>
-          ${sel ? `
-            <div class="pt-3 border-t border-white/10">
-              <div class="flex justify-between text-xs mb-1"><span>Opacity (${sel.name})</span><span class="font-mono text-purple-300">${sel.opacity}%</span></div>
-              <input type="range" min="0" max="100" value="${sel.opacity}"
-                oninput="const sl=getSelectedLayer(); if(sl){sl.opacity=+this.value; scheduleRender();}"
-                onchange="pushHistory()" class="studio-slider" />
+                </button>`;
+              }).join('')}
             </div>
-          `:''}
-        `;
+          </div>`;
       }
-      return '';
+
+      if (tool === 'crop') {
+        const ratios = ['free', '1:1', '4:5', '16:9'];
+        return `
+          <div class="space-y-4">
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="state.transform.rotation-=90; pushHistory(); scheduleRender();" class="py-2.5 rounded-xl bg-studio-card border border-studio-border text-xs font-semibold hover:border-purple-400">Rotate 90° L</button>
+              <button onclick="state.transform.rotation+=90; pushHistory(); scheduleRender();" class="py-2.5 rounded-xl bg-studio-card border border-studio-border text-xs font-semibold hover:border-purple-400">Rotate 90° R</button>
+              <button onclick="state.transform.flipH=!state.transform.flipH; pushHistory(); scheduleRender();" class="py-2.5 rounded-xl bg-studio-card border border-studio-border text-xs font-semibold hover:border-purple-400">Flip Horiz</button>
+              <button onclick="state.transform.flipV=!state.transform.flipV; pushHistory(); scheduleRender();" class="py-2.5 rounded-xl bg-studio-card border border-studio-border text-xs font-semibold hover:border-purple-400">Flip Vert</button>
+            </div>
+            <div>
+              <div class="text-xs text-gray-400 mb-2">Aspect Ratio</div>
+              <div class="grid grid-cols-4 gap-1.5">
+                ${ratios.map(r => `<button onclick="state.transform.cropRatio='${r}'; pushHistory(); scheduleRender(); renderToolPanel();"
+                  class="py-2 rounded-lg text-xs font-mono border ${state.transform.cropRatio === r ? 'border-fuchsia-400 bg-purple-500/20 text-white' : 'border-studio-border bg-studio-card text-gray-400'}">${r.toUpperCase()}</button>`).join('')}
+              </div>
+            </div>
+            <div class="space-y-2 pt-2 border-t border-white/10">
+              <button onclick="toggleCropOverlay()" class="w-full py-2.5 rounded-xl bg-purple-600/25 border border-purple-400/50 text-purple-200 text-xs font-semibold">${state.cropMode ? 'Hide Crop Box' : 'Show Interactive Crop Box'}</button>
+              ${state.cropMode ? `<button onclick="applyInteractiveCrop()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-xs font-semibold">Apply Crop</button>` : ''}
+              <button onclick="openResizeModal()" class="w-full py-2.5 rounded-xl bg-studio-card border border-studio-border text-gray-200 text-xs font-semibold hover:border-purple-400">Resize Canvas Dimensions</button>
+            </div>
+          </div>`;
+      }
+
+      if (tool === 'text') {
+        const sel = getSelectedLayer();
+        const txtLayer = sel && sel.type === 'text' ? sel : null;
+        return `
+          <div class="space-y-4">
+            <button onclick="addTextLayer()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-xs font-semibold neon-shadow">+ Add Text Layer</button>
+            ${txtLayer ? `
+              <div class="space-y-3 p-3 rounded-2xl bg-studio-card border border-studio-border">
+                <input type="text" value="${txtLayer.text.replace(/"/g, '&quot;')}" oninput="getSelectedLayer().text=this.value; scheduleRender();"
+                  class="w-full bg-studio-bg border border-studio-border rounded-xl px-3 py-2 text-sm text-white" />
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="text-[11px] text-gray-400">Color</label>
+                    <input type="color" value="${txtLayer.color}" oninput="getSelectedLayer().color=this.value; scheduleRender();" class="w-full h-9 rounded-lg bg-transparent cursor-pointer" />
+                  </div>
+                  <div>
+                    <label class="text-[11px] text-gray-400">Size (${txtLayer.fontSize})</label>
+                    <input type="range" min="20" max="220" value="${txtLayer.fontSize}" oninput="getSelectedLayer().fontSize=+this.value; renderToolPanel(); scheduleRender();" class="studio-slider mt-2" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="text-[11px] text-gray-400">X (${Math.round(txtLayer.x * 100)}%)</label>
+                    <input type="range" min="5" max="95" value="${Math.round(txtLayer.x * 100)}" oninput="getSelectedLayer().x=+this.value/100; scheduleRender();" class="studio-slider" />
+                  </div>
+                  <div>
+                    <label class="text-[11px] text-gray-400">Y (${Math.round(txtLayer.y * 100)}%)</label>
+                    <input type="range" min="5" max="95" value="${Math.round(txtLayer.y * 100)}" oninput="getSelectedLayer().y=+this.value/100; scheduleRender();" class="studio-slider" />
+                  </div>
+                </div>
+              </div>` : ''}
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-mono uppercase text-purple-300">13 Handwriting Fonts</div>
+              ${HANDWRITING_FONTS.map(f => `
+                <button onclick="if(getSelectedLayer()?.type==='text'){getSelectedLayer().fontFamily='${f.name}'; pushHistory(); scheduleRender(); renderToolPanel();}"
+                  class="w-full p-2.5 rounded-xl bg-studio-card border border-studio-border hover:border-purple-400 text-left flex items-center justify-between">
+                  <span style="font-family:'${f.name}',cursive" class="text-xl text-purple-200">Chitransh</span>
+                  <span class="text-[10px] font-mono text-gray-400">${f.label}</span>
+                </button>`).join('')}
+            </div>
+          </div>`;
+      }
+
+      if (tool === 'eraser') {
+        return `
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-xs mb-1"><span class="text-gray-300">Brush Size</span><span class="font-mono text-purple-300">${state.eraser.size}px</span></div>
+              <input type="range" min="8" max="160" value="${state.eraser.size}" oninput="state.eraser.size=+this.value; this.previousElementSibling.lastElementChild.textContent=this.value+'px';" class="studio-slider" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1"><span class="text-gray-300">Strength</span><span class="font-mono text-purple-300">${state.eraser.strength}%</span></div>
+              <input type="range" min="10" max="100" value="${state.eraser.strength}" oninput="state.eraser.strength=+this.value; this.previousElementSibling.lastElementChild.textContent=this.value+'%';" class="studio-slider" />
+            </div>
+            <button onclick="eraserMaskCtx.clearRect(0,0,eraserMaskCanvas.width,eraserMaskCanvas.height); pushHistory(); scheduleRender(); showToast('Eraser mask cleared');"
+              class="w-full py-2.5 rounded-xl bg-studio-card border border-studio-border text-xs font-semibold hover:border-rose-400 text-rose-200">Restore Erased Areas</button>
+          </div>`;
+      }
+
+      return `
+        <div class="space-y-3">
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="triggerLayerUpload()" class="py-2 rounded-xl bg-purple-600/25 border border-purple-400/50 text-xs font-semibold text-purple-100">+ Image Layer</button>
+            <button onclick="addTextLayer()" class="py-2 rounded-xl bg-fuchsia-600/25 border border-fuchsia-400/50 text-xs font-semibold text-fuchsia-100">+ Text Layer</button>
+          </div>
+          <div class="space-y-2">
+            ${[...state.layers].reverse().map(l => {
+              const sel = l.id === state.selectedLayerId;
+              return `
+                <div onclick="state.selectedLayerId='${l.id}'; renderToolPanel();" class="p-3 rounded-xl border cursor-pointer ${sel ? 'border-fuchsia-400 bg-purple-500/15' : 'border-studio-border bg-studio-card'}">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-white truncate">${l.name}</span>
+                    <div class="flex items-center gap-1" onclick="event.stopPropagation();">
+                      <button onclick="toggleLayerVisibility('${l.id}')" class="px-1.5 py-0.5 text-[10px] rounded bg-white/10">${l.visible ? '👁' : '🚫'}</button>
+                      ${l.id !== 'base' ? `
+                        <button onclick="moveLayer('${l.id}',1)" class="px-1.5 py-0.5 text-[10px] rounded bg-white/10">↑</button>
+                        <button onclick="moveLayer('${l.id}',-1)" class="px-1.5 py-0.5 text-[10px] rounded bg-white/10">↓</button>
+                        <button onclick="duplicateLayer('${l.id}')" class="px-1.5 py-0.5 text-[10px] rounded bg-white/10">⧉</button>
+                        <button onclick="deleteLayer('${l.id}')" class="px-1.5 py-0.5 text-[10px] rounded bg-rose-500/20 text-rose-200">✕</button>` : ''}
+                    </div>
+                  </div>
+                  <div class="mt-2 flex items-center gap-2" onclick="event.stopPropagation();">
+                    <span class="text-[10px] text-gray-400">Opacity</span>
+                    <input type="range" min="0" max="100" value="${l.opacity ?? 100}" oninput="state.layers.find(x=>x.id==='${l.id}').opacity=+this.value; scheduleRender();" class="studio-slider" />
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>`;
     }
 
-    function updateAdjustment(key, val) {
-      state.adjustments[key] = +val;
-      document.querySelectorAll(`#val-${key}`).forEach(e => e.textContent = val);
-      scheduleRender();
+    function applyTemplate(id) {
+      const t = PHOTO_TEMPLATES.find(x => x.id === id);
+      if (!t || !state.hasImage) { showToast('Upload or load a sample photo first.', 'error'); return; }
+      state.activeTemplateId = t.id;
+      state.adjustments = { ...DEFAULT_ADJUSTMENTS, ...t.adjustments };
+      state.filter = { ...t.filter };
+      state.templateOverlay = t.overlay || 'none';
+      state.templateFrame = t.frame || 'none';
+      state.templateCaption = t.caption || '';
+      pushHistory(); scheduleRender(); renderToolPanel(); saveAutosave();
+      showToast(`Applied ${t.name}`, 'success');
     }
-    function resetAdjustments() {
-      state.adjustments = { ...DEFAULT_ADJUSTMENTS };
-      state.filter = { id: 'original', intensity: 100 };
-      pushHistory(); scheduleRender(); renderToolPanel();
-      showToast('All adjustments reset');
-    }
-    function setFilter(id) { state.filter.id = id; pushHistory(); scheduleRender(); renderToolPanel(); }
-    function updateTextProp(prop, val) { const l = getSelectedLayer(); if (l && l.type === 'text') { l[prop] = val; scheduleRender(); } }
-
-    // History Stack
-    function serializeSnapshot() {
-      return { adjustments: { ...state.adjustments }, filter: { ...state.filter }, transform: { ...state.transform }, layers: state.layers.map(l => ({ ...l })) };
-    }
-    function pushHistory() {
-      historyStack = historyStack.slice(0, historyIndex + 1);
-      historyStack.push(serializeSnapshot());
-      if (historyStack.length > 25) historyStack.shift();
-      historyIndex = historyStack.length - 1;
-      updateHistoryButtons();
-    }
-    function updateHistoryButtons() {
-      document.getElementById('btn-undo').disabled = historyIndex <= 0;
-      document.getElementById('btn-redo').disabled = historyIndex >= historyStack.length - 1;
-    }
-    function restoreSnapshot(snap) {
-      state.adjustments = { ...snap.adjustments }; state.filter = { ...snap.filter };
-      state.transform = { ...snap.transform }; state.layers = snap.layers.map(l => ({ ...l }));
-      scheduleRender(); renderToolPanel(); updateHistoryButtons();
-    }
-    function undo() { if (historyIndex > 0) { historyIndex--; restoreSnapshot(historyStack[historyIndex]); } }
-    function redo() { if (historyIndex < historyStack.length - 1) { historyIndex++; restoreSnapshot(historyStack[historyIndex]); } }
 
     // Export Modal
     function openExportModal() {
-      if (!state.hasImage) { showToast('Open or load a photo before exporting.', 'error'); return; }
-      document.getElementById('export-width').value = mainCanvas.width;
-      document.getElementById('export-height').value = mainCanvas.height;
+      if (!state.hasImage) { showToast('Upload or load a photo first.', 'error'); return; }
+      const w = mainCanvas.width || state.naturalW;
+      const h = mainCanvas.height || state.naturalH;
+      state.exportRatio = w / Math.max(1, h);
+      document.getElementById('export-width').value = w;
+      document.getElementById('export-height').value = h;
       document.getElementById('export-modal').classList.remove('hidden');
     }
     function closeExportModal() { document.getElementById('export-modal').classList.add('hidden'); }
     function setExportFormat(fmt) {
       state.exportFormat = fmt;
-      const isPng = fmt === 'image/png';
-      document.getElementById('fmt-png').className = `py-2 rounded-xl text-sm font-semibold border ${isPng ? 'border-purple-500/50 bg-purple-500/20 text-purple-200' : 'border-studio-border bg-studio-card text-gray-300'}`;
-      document.getElementById('fmt-jpg').className = `py-2 rounded-xl text-sm font-semibold border ${!isPng ? 'border-purple-500/50 bg-purple-500/20 text-purple-200' : 'border-studio-border bg-studio-card text-gray-300'}`;
-      document.getElementById('export-quality-wrap').classList.toggle('hidden', isPng);
+      const isJpg = fmt === 'image/jpeg';
+      document.getElementById('export-quality-wrap').classList.toggle('hidden', !isJpg);
+      document.getElementById('fmt-png').className = `py-2 rounded-xl text-sm font-semibold border ${!isJpg ? 'border-purple-500/50 bg-purple-500/20 text-purple-200' : 'border-studio-border bg-studio-card text-gray-300'}`;
+      document.getElementById('fmt-jpg').className = `py-2 rounded-xl text-sm font-semibold border ${isJpg ? 'border-purple-500/50 bg-purple-500/20 text-purple-200' : 'border-studio-border bg-studio-card text-gray-300'}`;
+    }
+    function syncExportDimensions(axis) {
+      if (!document.getElementById('export-aspect-lock').checked) return;
+      const wEl = document.getElementById('export-width');
+      const hEl = document.getElementById('export-height');
+      if (axis === 'w') hEl.value = Math.max(1, Math.round((+wEl.value || 1) / state.exportRatio));
+      else wEl.value = Math.max(1, Math.round((+hEl.value || 1) * state.exportRatio));
     }
     function downloadExport() {
-      const w = parseInt(document.getElementById('export-width').value, 10) || mainCanvas.width;
-      const h = parseInt(document.getElementById('export-height').value, 10) || mainCanvas.height;
-      const q = parseInt(document.getElementById('export-quality').value, 10) / 100;
-      const expCanvas = document.createElement('canvas');
-      renderToCanvas(expCanvas, expCanvas.getContext('2d'), true, w, h);
-      const ext = state.exportFormat === 'image/png' ? 'png' : 'jpg';
+      const w = Math.max(1, Math.min(4096, parseInt(document.getElementById('export-width').value, 10) || mainCanvas.width));
+      const h = Math.max(1, Math.min(4096, parseInt(document.getElementById('export-height').value, 10) || mainCanvas.height));
+      const q = (parseInt(document.getElementById('export-quality').value, 10) || 92) / 100;
+      const c = document.createElement('canvas');
+      renderToCanvas(c, c.getContext('2d'), true, w, h);
+      const ext = state.exportFormat === 'image/jpeg' ? 'jpg' : 'png';
       const link = document.createElement('a');
-      link.download = `chitransh-edit.${ext}`;
-      link.href = expCanvas.toDataURL(state.exportFormat, q);
+      link.download = `chitransh_pixel_studio.${ext}`;
+      link.href = c.toDataURL(state.exportFormat, q);
       link.click();
       closeExportModal();
-      showToast(`Exported chitransh-edit.${ext}`, 'success');
+      showToast(`Exported ${ext.toUpperCase()}`, 'success');
     }
 
     // Keyboard Shortcuts
     window.addEventListener('keydown', (e) => {
-      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-      const mod = e.ctrlKey || e.metaKey;
-      if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
-      else if (mod && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); }
-      else if (mod && e.key.toLowerCase() === 's') { e.preventDefault(); openExportModal(); }
-      else if (mod && e.key.toLowerCase() === 'o') { e.preventDefault(); triggerBaseUpload(); }
-      else if (e.code === 'Space' && state.hasImage) { e.preventDefault(); toggleCompare(); }
-      else if (e.key === '+' || e.key === '=') adjustZoom(0.15);
-      else if (e.key === '-') adjustZoom(-0.15);
+      if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
+      else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); }
+      else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') { e.preventDefault(); openExportModal(); }
+      else if (e.code === 'Space') { state.spaceHeld = true; }
+      else if (e.key.toLowerCase() === 'f') { toggleFullscreenEditor(); }
+      else if (e.key.toLowerCase() === 'b') { toggleCompare(); }
+      else if (e.key === '+' || e.key === '=') { adjustZoom(0.2); }
+      else if (e.key === '-') { adjustZoom(-0.2); }
+      else if (e.key === '0') { resetZoom(); }
+      else if (e.key === '?') { openShortcutsModal(); }
     });
+    window.addEventListener('keyup', (e) => { if (e.code === 'Space') state.spaceHeld = false; });
+    window.addEventListener('resize', () => { if (state.hasImage) applyZoom(); });
 
-    window.addEventListener('DOMContentLoaded', () => {
-      renderToolPanel();
-    });
+    renderToolPanel();
+    checkAutosaveBanner();
   </script>
 </body>
 </html>
